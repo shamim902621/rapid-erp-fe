@@ -19,8 +19,18 @@ body {
   font-size: 13px;
 }
 
-nav a,
-nav button,
+nav .erp-main-link {
+  font-size: 13px !important;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+nav .erp-sub-link {
+  font-size: 12px !important;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
 main label,
 main button,
 main input,

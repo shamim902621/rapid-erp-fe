@@ -36,16 +36,32 @@ const mainNav: Array<{ label: string; icon: LucideIcon; href?: string }> = [
   { label: "Inventory", icon: Boxes, href: "/inventory" },
   { label: "Purchasing", icon: ShoppingCart, href: "/purchasing" },
   { label: "Sales", icon: CircleDollarSign, href: "/sales" },
-  { label: "Point of Sale", icon: Store },
-  { label: "E-commerce", icon: Grid2X2 },
-  { label: "Accounting", icon: Landmark },
-  { label: "CRM", icon: Users },
-  { label: "Marketing", icon: Megaphone },
+  { label: "Point of Sale", icon: Store, href: "/point-of-sale" },
+  { label: "E-commerce", icon: Grid2X2, href: "/e-commerce" },
+  { label: "Accounting", icon: Landmark, href: "/accounting" },
+  { label: "CRM", icon: Users, href: "/crm" },
+  { label: "Marketing", icon: Megaphone, href: "/marketing" },
   { label: "HR and Payroll", icon: Users },
   { label: "Fixed Assets", icon: CircleDollarSign },
   { label: "Document Mgmt...", icon: FileText },
   { label: "Legal", icon: ClipboardCheck },
   { label: "Internal Audit", icon: ClipboardCheck },
+];
+
+const marketingNav = [
+  { label: "Home", href: "/marketing", icon: LayoutDashboard },
+  { label: "AI team", href: "/marketing/team", icon: Sparkles },
+  { label: "Campaigns", href: "/marketing/campaigns", icon: Megaphone },
+  { label: "Articles", href: "/marketing/articles", icon: FileText },
+  { label: "Creative", href: "/marketing/creative", icon: Grid2X2 },
+  { label: "Journeys", href: "/marketing/journeys", icon: TransferIcon },
+  { label: "Surveys", href: "/marketing/surveys", icon: ClipboardCheck },
+  { label: "Segments", href: "/marketing/segments", icon: Users },
+  { label: "Consent", href: "/marketing/consent", icon: ClipboardCheck },
+  { label: "Brand", href: "/marketing/profile", icon: TagIcon },
+  { label: "Connections", href: "/marketing/accounts", icon: TransferIcon },
+  { label: "SEO", href: "/marketing/seo", icon: TrendingIcon },
+  { label: "Analytics", href: "/marketing/analytics", icon: Volume2 },
 ];
 
 const analyticsNav = [
@@ -115,6 +131,46 @@ const purchasingNav = [
   { label: "Analytics", href: "/purchasing/analytics", icon: Volume2 },
 ];
 
+const pointOfSaleNav = [
+  { label: "Tills", href: "/point-of-sale", icon: Store },
+  { label: "Receipts", href: "/point-of-sale/receipts", icon: FileText },
+  { label: "Shifts", href: "/point-of-sale/shifts", icon: HistoryIcon },
+  { label: "Layaways", href: "/point-of-sale/layaways", icon: Boxes },
+  { label: "Return without a receipt", href: "/point-of-sale/returns", icon: TransferIcon },
+  { label: "Bank and card offers", href: "/point-of-sale/card-offers", icon: PercentIcon },
+  { label: "Till settings", href: "/point-of-sale/settings", icon: AdjustIcon },
+  { label: "Analytics", href: "/point-of-sale/analytics", icon: Volume2 },
+];
+
+const ecommerceNav = [
+  { label: "Online orders", href: "/e-commerce", icon: Grid2X2 },
+  { label: "Store settings", href: "/e-commerce/settings", icon: AdjustIcon },
+  { label: "Analytics", href: "/e-commerce/analytics", icon: Volume2 },
+];
+
+const accountingNav = [
+  { label: "Customer balances", href: "/accounting", icon: Users },
+  { label: "Customer receipts", href: "/accounting/receipts", icon: FileText },
+  { label: "Customer refunds", href: "/accounting/refunds", icon: TransferIcon },
+  { label: "Cheques", href: "/accounting/cheques", icon: ClipboardCheck },
+  { label: "Card settlements", href: "/accounting/card-settlements", icon: CircleDollarSign },
+  { label: "Bad debts", href: "/accounting/bad-debt", icon: AlertIcon },
+  { label: "Supplier balances", href: "/accounting/payables", icon: Users },
+  { label: "Bills", href: "/accounting/bills", icon: FileText },
+  { label: "Supplier payments", href: "/accounting/payments", icon: CircleDollarSign },
+  { label: "Supplier statements", href: "/accounting/supplier-statements", icon: FileText },
+  { label: "Bank and cash", href: "/accounting/bank", icon: Landmark },
+  { label: "Bank and cash transfers", href: "/accounting/transfers", icon: TransferIcon },
+  { label: "Journal entries", href: "/accounting/journal", icon: ClipboardCheck },
+  { label: "Chart of accounts", href: "/accounting/accounts", icon: Grid2X2 },
+  { label: "Trial balance", href: "/accounting/trial-balance", icon: ListIcon },
+  { label: "Profit and loss", href: "/accounting/profit-loss", icon: TrendingIcon },
+  { label: "Balance sheet", href: "/accounting/balance-sheet", icon: ListIcon },
+  { label: "VAT return", href: "/accounting/vat", icon: PercentIcon },
+  { label: "Corporate tax report", href: "/accounting/corporate-tax", icon: FileText },
+  { label: "Opening balances", href: "/accounting/opening", icon: UploadIcon },
+];
+
 const salesNav = [
   { label: "Home", href: "/sales", icon: LayoutDashboard },
   { label: "Quotations", href: "/sales/quotations", icon: FileText },
@@ -129,6 +185,27 @@ const salesNav = [
   { label: "Commercial credit notes", href: "/sales/customer-credits", icon: FileText },
   { label: "Exports", href: "/sales/exports", icon: UploadIcon },
   { label: "Analytics", href: "/sales/analytics", icon: Volume2 },
+];
+
+const crmNav = [
+  { label: "Customers", href: "/crm", icon: Users },
+  { label: "Leads", href: "/crm/leads", icon: Users },
+  { label: "Pipeline", href: "/crm/pipeline", icon: ListIcon },
+  { label: "WhatsApp", href: "/crm/whatsapp", icon: MessageIcon },
+  { label: "My planner", href: "/crm/activities", icon: CalendarIcon },
+  { label: "Visits", href: "/crm/visits", icon: MapIcon },
+  { label: "Needs attention", href: "/crm/attention", icon: AlertIcon },
+  { label: "Cases and support tickets", href: "/crm/service", icon: ClipboardCheck },
+  { label: "My team", href: "/crm/team", icon: Users },
+  { label: "Call reports", href: "/crm/call-reports", icon: FileText },
+  { label: "Stages", href: "/crm/stages", icon: ListIcon },
+  { label: "Lead assignment", href: "/crm/assignment", icon: AdjustIcon },
+  { label: "Sales hours", href: "/crm/sales-hours", icon: HistoryIcon },
+  { label: "Lead response target", href: "/crm/response", icon: LightbulbIcon },
+  { label: "Your ideal customer", href: "/crm/scoring", icon: TargetIcon },
+  { label: "Website enquiry form", href: "/crm/web-form", icon: Grid2X2 },
+  { label: "Integrations", href: "/crm/integrations", icon: TransferIcon },
+  { label: "Analytics", href: "/crm/analytics", icon: Volume2 },
 ];
 
 function TrendingIcon({ size = 13 }: { size?: number }) {
@@ -214,6 +291,18 @@ function AlertIcon({ size = 13 }: { size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l10 18H2L12 3zM12 9v5M12 17h.01" strokeWidth="2"/></svg>;
 }
 
+function MessageIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 4h18v13H7l-4 4V4z" strokeWidth="2"/></svg>;
+}
+
+function MapIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2"/></svg>;
+}
+
+function TargetIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>;
+}
+
 function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
   const analyticsActive = pathname.startsWith("/analytics");
@@ -221,6 +310,11 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const inventoryActive = pathname.startsWith("/inventory");
   const purchasingActive = pathname.startsWith("/purchasing");
   const salesActive = pathname.startsWith("/sales");
+  const posActive = pathname.startsWith("/point-of-sale");
+  const ecommerceActive = pathname.startsWith("/e-commerce");
+  const accountingActive = pathname.startsWith("/accounting");
+  const crmActive = pathname.startsWith("/crm");
+  const marketingActive = pathname.startsWith("/marketing");
 
   return (
     <>
@@ -232,7 +326,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[194px] flex-col bg-[linear-gradient(180deg,#0b2e55,#061b33)] transition-transform lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[240px] flex-col bg-[linear-gradient(180deg,#0b2e55,#061b33)] transition-transform lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -268,7 +362,17 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                               ? purchasingActive
                               : item.href === "/sales"
                                 ? salesActive
-                                : false;
+                                : item.href === "/point-of-sale"
+                                  ? posActive
+                                  : item.href === "/e-commerce"
+                                    ? ecommerceActive
+                                    : item.href === "/accounting"
+                                      ? accountingActive
+                                      : item.href === "/crm"
+                                        ? crmActive
+                                        : item.href === "/marketing"
+                                          ? marketingActive
+                                          : false;
             return (
               <div key={item.label}>
                 <Link
@@ -277,7 +381,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     if (!item.href) event.preventDefault();
                     else onClose();
                   }}
-                  className={`mb-[3px] flex h-[40px] w-full items-center gap-3 rounded-[5px] px-[10px] text-left text-[12px] ${
+                  className={`erp-main-link mb-[3px] flex h-[40px] w-full items-center gap-3 rounded-[5px] px-[10px] text-left text-[12px] ${
                     active
                       ? "bg-[#235699] text-white"
                       : "text-white hover:bg-[#0d3035]"
@@ -308,7 +412,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           key={subitem.href}
                           href={subitem.href}
                           onClick={onClose}
-                          className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
                             subActive
                               ? "bg-[#1d3d43] text-white"
                               : "text-white hover:bg-[#0d3035]"
@@ -334,7 +438,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           key={subitem.href}
                           href={subitem.href}
                           onClick={onClose}
-                          className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
                             subActive
                               ? "bg-[#1d3d43] text-white"
                               : "text-white hover:bg-[#0d3035]"
@@ -360,7 +464,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           key={subitem.href}
                           href={subitem.href}
                           onClick={onClose}
-                          className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
                             subActive
                               ? "bg-[#1d3d43] text-white"
                               : "text-white hover:bg-[#0d3035]"
@@ -386,7 +490,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           key={subitem.href}
                           href={subitem.href}
                           onClick={onClose}
-                          className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
                             subActive
                               ? "bg-[#1d3d43] text-white"
                               : "text-white hover:bg-[#0d3035]"
@@ -412,7 +516,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           key={subitem.href}
                           href={subitem.href}
                           onClick={onClose}
-                          className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
                             subActive
                               ? "bg-[#1d3d43] text-white"
                               : "text-white hover:bg-[#0d3035]"
@@ -420,6 +524,111 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                         >
                           <SubIcon size={12} />
                           {subitem.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "Point of Sale" && posActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    {pointOfSaleNav.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive =
+                        subitem.href === "/point-of-sale"
+                          ? pathname === "/point-of-sale"
+                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
+                      return (
+                        <Link
+                          key={subitem.href}
+                          href={subitem.href}
+                          onClick={onClose}
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                            subActive ? "bg-[#1d3d43] text-white" : "text-white hover:bg-[#0d3035]"
+                          }`}
+                        >
+                          <SubIcon size={12} />{subitem.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "E-commerce" && ecommerceActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    {ecommerceNav.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive =
+                        subitem.href === "/e-commerce"
+                          ? pathname === "/e-commerce"
+                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
+                      return (
+                        <Link key={subitem.href} href={subitem.href} onClick={onClose}
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${subActive ? "bg-[#1d3d43] text-white" : "text-white hover:bg-[#0d3035]"}`}>
+                          <SubIcon size={12} />{subitem.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "Accounting" && accountingActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    {accountingNav.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive =
+                        subitem.href === "/accounting"
+                          ? pathname === "/accounting"
+                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
+                      return (
+                        <Link key={subitem.href} href={subitem.href} onClick={onClose}
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${subActive ? "bg-[#1d3d43] text-white" : "text-white hover:bg-[#0d3035]"}`}>
+                          <SubIcon size={12} />{subitem.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "CRM" && crmActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    {crmNav.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive =
+                        subitem.href === "/crm"
+                          ? pathname === "/crm"
+                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
+                      return (
+                        <Link key={subitem.href} href={subitem.href} onClick={onClose}
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                            subActive ? "bg-[#1d3d43] text-white" : "text-white hover:bg-[#0d3035]"
+                          }`}>
+                          <SubIcon size={12} />
+                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">{subitem.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "Marketing" && marketingActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    {marketingNav.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive =
+                        subitem.href === "/marketing"
+                          ? pathname === "/marketing"
+                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
+                      return (
+                        <Link
+                          key={subitem.href}
+                          href={subitem.href}
+                          onClick={onClose}
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                            subActive
+                              ? "bg-[#1d3d43] text-white"
+                              : "text-white hover:bg-[#0d3035]"
+                          }`}
+                        >
+                          <SubIcon size={12} />
+                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">
+                            {subitem.label}
+                          </span>
                         </Link>
                       );
                     })}
@@ -442,7 +651,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
 
 function Topbar({ onMenu }: { onMenu: () => void }) {
   return (
-    <header className="fixed left-0 right-0 top-0 z-30 flex h-[48px] items-center border-b border-[#15363b] bg-[#09262b] px-3 lg:left-[194px]">
+    <header className="fixed left-0 right-0 top-0 z-30 flex h-[48px] items-center border-b border-[#15363b] bg-[#09262b] px-3 lg:left-[240px]">
       <button onClick={onMenu} aria-label="Open menu" className="mr-3 lg:hidden">
         <Menu size={21} />
       </button>
@@ -485,7 +694,7 @@ export default function ERPLayout({ children }: { children: React.ReactNode }) {
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       </Suspense>
       <Topbar onMenu={() => setSidebarOpen(true)} />
-      <main className="min-h-screen pt-[48px] lg:ml-[194px]">{children}</main>
+      <main className="min-h-screen pt-[48px] lg:ml-[240px]">{children}</main>
     </div>
   );
 }
