@@ -15,7 +15,7 @@ export function AIPageHeader() {
 
   return (
     <div className="flex items-center">
-      <h1 className="text-[18px] font-semibold text-[#e8edf4]">Your AI team</h1>
+      <h1 className="text-[23px] font-semibold tracking-[-0.02em] text-white">Your AI team</h1>
       <button
         type="button"
         aria-label="Show AI team tip"
@@ -47,13 +47,13 @@ export function AIBlockerCard({
   critical?: boolean;
 }) {
   return (
-    <article className="h-[74px] overflow-hidden rounded-[7px] border border-[#343b45] bg-[#171b22] px-[16px] py-[9px]">
+    <article className="rounded-[7px] border border-[#15383d] bg-[#061d21] px-[16px] py-[12px]">
       <div className="flex items-start gap-3">
-        <span className="text-[12px] font-medium text-[#9aa6b5]">{number}.</span>
+        <span className="text-[12px] font-medium text-[#97aeb2]">{number}.</span>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[12px] font-semibold text-[#e8edf4]">{title}</h3>
-          <p className="mt-1 text-[11px] leading-4 text-[#9aa6b5]">{description}</p>
-          <button className="mt-1 text-[11px] font-medium text-[#e8edf4] hover:text-white">
+          <h3 className="text-[12px] font-semibold text-[#f1d46a]">{title}</h3>
+          <p className="mt-1 text-[11px] leading-4 text-[#97aeb2]">{description}</p>
+          <button className="mt-1 text-[11px] font-medium text-[#dce5e6] hover:text-white">
             {action}
           </button>
         </div>
@@ -73,9 +73,9 @@ export function AIBlockerCard({
 
 export function MarketingHeadPanel() {
   return (
-    <section className="h-[84px] overflow-hidden rounded-[8px] border border-[#343b45] bg-[#171b22] px-[16px] py-[12px]">
-      <h2 className="text-[13px] font-semibold text-[#e8edf4]">From your Marketing Head</h2>
-      <p className="mt-1 text-[11px] leading-4 text-[#9aa6b5]">
+    <section className="rounded-[8px] border border-[#15383d] bg-[#08252a] px-[26px] py-[22px]">
+      <h2 className="text-[13px] font-semibold text-[#f1d46a]">From your Marketing Head</h2>
+      <p className="mt-1 text-[11px] leading-4 text-[#97aeb2]">
         I am responsible for everything my team does. These are the things holding us back,
         most important first, with exactly what to do.
       </p>
@@ -153,7 +153,7 @@ export function AddGoalDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-goal-title"
-        className="w-full max-w-[480px] rounded-[8px] border border-[#343b45] bg-[#171b22] p-5 shadow-2xl"
+        className="w-full max-w-[480px] rounded-[8px] border border-[#15383d] bg-[#08252a] p-5 shadow-2xl"
       >
         <div className="flex items-center">
           <h2 id="add-goal-title" className="text-[16px] font-semibold text-[#e8edf4]">
@@ -175,7 +175,7 @@ export function AddGoalDialog({
               required
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="mt-2 h-10 w-full rounded-[5px] border border-[#343b45] bg-[#0d1117] px-3 text-[12px] text-[#e8edf4] outline-none focus:border-[#ff9800]"
+              className="mt-2 h-10 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[12px] text-white outline-none focus:border-[#ff9800]"
             />
           </label>
           <label className="block text-[11px] text-[#c6ced8]">
@@ -184,7 +184,7 @@ export function AddGoalDialog({
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               rows={3}
-              className="mt-2 w-full resize-none rounded-[5px] border border-[#343b45] bg-[#0d1117] px-3 py-2 text-[12px] text-[#e8edf4] outline-none focus:border-[#ff9800]"
+              className="mt-2 w-full resize-none rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2 text-[12px] text-white outline-none focus:border-[#ff9800]"
             />
           </label>
           <div className="grid grid-cols-2 gap-4">
@@ -194,7 +194,7 @@ export function AddGoalDialog({
                 type="date"
                 value={targetDate}
                 onChange={(event) => setTargetDate(event.target.value)}
-                className="mt-2 h-10 w-full rounded-[5px] border border-[#343b45] bg-[#0d1117] px-3 text-[12px] text-[#e8edf4] outline-none focus:border-[#ff9800]"
+                className="mt-2 h-10 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[12px] text-white outline-none focus:border-[#ff9800]"
               />
             </label>
             <label className="block text-[11px] text-[#c6ced8]">
@@ -202,7 +202,7 @@ export function AddGoalDialog({
               <select
                 value={priority}
                 onChange={(event) => setPriority(event.target.value)}
-                className="mt-2 h-10 w-full rounded-[5px] border border-[#343b45] bg-[#0d1117] px-3 text-[12px] text-[#e8edf4] outline-none focus:border-[#ff9800]"
+                className="mt-2 h-10 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[12px] text-white outline-none focus:border-[#ff9800]"
               >
                 <option>Low</option>
                 <option>Medium</option>
@@ -214,7 +214,7 @@ export function AddGoalDialog({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 rounded-[5px] border border-[#343b45] px-4 text-[11px] text-[#c6ced8]"
+              className="h-9 rounded-[5px] border border-[#15383d] px-4 text-[11px] text-[#c6ced8]"
             >
               Cancel
             </button>
@@ -242,14 +242,14 @@ export function CompanyGoalsCard() {
 
   return (
     <>
-      <section className="min-h-[253px] rounded-[8px] border border-[#343b45] bg-[#171b22] px-[16px] py-[16px]">
+      <section className="min-h-[253px] rounded-[8px] border border-[#15383d] bg-[#08252a] px-[26px] py-[22px]">
         <div className="flex items-start">
           <div>
-            <h2 className="flex items-center gap-2 text-[13px] font-semibold text-[#e8edf4]">
+            <h2 className="flex items-center gap-2 text-[13px] font-semibold text-[#f1d46a]">
               <Target size={14} />
               Company goals
             </h2>
-            <p className="mt-2 text-[11px] leading-5 text-[#9aa6b5]">
+            <p className="mt-2 text-[11px] leading-5 text-[#97aeb2]">
               What the whole business wants this year. Each department&apos;s goals serve one of these.
             </p>
           </div>
@@ -262,7 +262,7 @@ export function CompanyGoalsCard() {
           </button>
         </div>
         {goals.length === 0 ? (
-          <p className="mt-2 text-[11px] text-[#9aa6b5]">
+          <p className="mt-2 text-[11px] text-[#97aeb2]">
             No goals yet. Add one so every task shows why it exists.
           </p>
         ) : (
@@ -270,7 +270,7 @@ export function CompanyGoalsCard() {
             {goals.map((goal) => (
               <div
                 key={goal.id}
-                className="rounded-[6px] border border-[#343b45] bg-[#0d1117] px-3 py-3"
+                className="rounded-[6px] border border-[#15383d] bg-[#061d21] px-3 py-3"
               >
                 <div className="flex items-center">
                   <p className="text-[12px] font-semibold text-[#e8edf4]">{goal.name}</p>
@@ -296,7 +296,7 @@ export function CompanyGoalsCard() {
 
 export function AIManagementCard() {
   return (
-    <section className="mx-auto w-full max-w-[500px] rounded-[7px] border border-[#343b45] bg-[#f4f5f6] px-[16px] py-[14px] text-[#111827]">
+    <section className="mx-auto w-full max-w-[500px] rounded-[7px] border border-[#15383d] bg-[#f4f5f6] px-[16px] py-[14px] text-[#111827]">
       <div className="flex items-start gap-3">
         <Crown size={18} className="mt-0.5 shrink-0" />
         <div>
@@ -313,23 +313,23 @@ export function AIManagementCard() {
 
 export function HierarchyConnector() {
   return (
-    <div aria-hidden="true" className="mx-auto h-[35px] w-px bg-[#343b45]">
-      <div className="mx-auto h-full w-px border-l border-dashed border-[#343b45]" />
+    <div aria-hidden="true" className="mx-auto h-[35px] w-px bg-[#15383d]">
+      <div className="mx-auto h-full w-px border-l border-dashed border-[#15383d]" />
     </div>
   );
 }
 
 export function AIChiefOfStaffCard() {
   return (
-    <section className="mx-auto h-[70px] w-full max-w-[500px] overflow-hidden rounded-[7px] border border-dashed border-[#343b45] bg-[#171b22] px-[16px] py-[10px]">
+    <section className="mx-auto w-full max-w-[500px] rounded-[7px] border border-dashed border-[#15383d] bg-[#08252a] px-[16px] py-[12px]">
       <div className="flex items-start gap-3">
         <UserRound size={18} className="mt-0.5 shrink-0 text-[#9aa6b5]" />
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-[12px] font-semibold text-[#e8edf4]">AI Chief of Staff</h2>
+            <h2 className="text-[12px] font-semibold text-[#f1d46a]">AI Chief of Staff</h2>
             <span className="text-[9px] text-[#778493]">Coming after the department heads</span>
           </div>
-          <p className="mt-1 text-[11px] leading-4 text-[#9aa6b5]">
+          <p className="mt-1 text-[11px] leading-4 text-[#97aeb2]">
             One point of contact for every department: a morning brief, and your requests sent to
             the right team.
           </p>
@@ -341,13 +341,13 @@ export function AIChiefOfStaffCard() {
 
 export function MarketingHeadDetails() {
   return (
-    <section className="rounded-[8px] border border-[#343b45] bg-[#171b22] px-[16px] py-[16px]">
+    <section className="rounded-[8px] border border-[#15383d] bg-[#08252a] px-[26px] py-[22px]">
       <div className="flex items-start gap-3">
         <span className="grid size-9 place-items-center rounded-[6px] bg-[#202936] text-[#9aa6b5]">
           <UsersRound size={18} />
         </span>
         <div>
-          <p className="text-[11px] font-semibold text-[#e8edf4]">Marketing Head (CMO)</p>
+          <p className="text-[11px] font-semibold text-[#f1d46a]">Marketing Head (CMO)</p>
           <p className="mt-1 text-[10px] leading-4 text-[#778493]">
             Not hired yet. Until the head arrives, you manage these agents directly on this page.
           </p>

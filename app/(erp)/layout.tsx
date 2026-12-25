@@ -33,7 +33,7 @@ const mainNav: Array<{ label: string; icon: LucideIcon; href?: string }> = [
   { label: "AI team", icon: Sparkles, href: "/ai-team" },
   { label: "Analytics", icon: Volume2, href: "/analytics" },
   { label: "Products", icon: Package, href: "/products" },
-  { label: "Inventory", icon: Boxes },
+  { label: "Inventory", icon: Boxes, href: "/inventory" },
   { label: "Purchasing", icon: ShoppingCart },
   { label: "Sales", icon: CircleDollarSign },
   { label: "Point of Sale", icon: Store },
@@ -72,6 +72,25 @@ const productsNav = [
   { label: "Promotion planner", href: "/products/promotion-planner", icon: CalendarIcon },
   { label: "Price suggestions", href: "/products/price-suggestions", icon: LightbulbIcon },
   { label: "Analytics", href: "/products/analytics", icon: Volume2 },
+];
+
+const inventoryNav = [
+  { label: "Stock on hand", href: "/inventory", icon: Boxes },
+  { label: "Stock history", href: "/inventory/moves", icon: HistoryIcon },
+  { label: "Serials and batches", href: "/inventory/lots", icon: BarcodeIcon },
+  { label: "Held for customers", href: "/inventory/holds", icon: HoldIcon },
+  { label: "Stock valuations", href: "/inventory/valuations", icon: TagIcon },
+  { label: "Adjustments", href: "/inventory/adjustments", icon: AdjustIcon },
+  { label: "Transfers", href: "/inventory/transfers", icon: TransferIcon },
+  { label: "Stock counts", href: "/inventory/counts", icon: CountIcon },
+  { label: "Used in the business", href: "/inventory/issues", icon: IssueIcon },
+  { label: "Assembly jobs", href: "/inventory/assembly", icon: RulerIcon },
+  { label: "Reorder", href: "/inventory/reorder", icon: ListIcon },
+  { label: "Stock alerts", href: "/inventory/alerts", icon: AlertIcon },
+  { label: "Transfer ideas", href: "/inventory/transfer-ideas", icon: LightbulbIcon },
+  { label: "Markdown ideas", href: "/inventory/markdown", icon: TagIcon },
+  { label: "Range planner", href: "/inventory/range-planner", icon: CalendarIcon },
+  { label: "Analytics", href: "/inventory/analytics", icon: Volume2 },
 ];
 
 function TrendingIcon({ size = 13 }: { size?: number }) {
@@ -121,10 +140,47 @@ function LightbulbIcon({ size = 13 }: { size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18h6M10 22h4M8 14a7 7 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z" strokeWidth="2"/></svg>;
 }
 
+function HistoryIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" strokeWidth="2"/></svg>;
+}
+
+function BarcodeIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14" strokeWidth="2"/></svg>;
+}
+
+function HoldIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18H5zM9 7h6M9 11h6M9 15h4" strokeWidth="2"/></svg>;
+}
+
+function AdjustIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M4 17h16M8 4v6M16 14v6" strokeWidth="2"/></svg>;
+}
+
+function TransferIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h13m0 0-4-4m4 4-4 4M20 17H7m0 0 4-4m-4 4 4 4" strokeWidth="2"/></svg>;
+}
+
+function CountIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 3h16v18H4zM8 7h8M8 11h8M8 15h5" strokeWidth="2"/></svg>;
+}
+
+function IssueIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18M5 5l14 14M19 5L5 19" strokeWidth="2"/></svg>;
+}
+
+function ListIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" strokeWidth="2"/></svg>;
+}
+
+function AlertIcon({ size = 13 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l10 18H2L12 3zM12 9v5M12 17h.01" strokeWidth="2"/></svg>;
+}
+
 function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
   const analyticsActive = pathname.startsWith("/analytics");
   const productsActive = pathname.startsWith("/products");
+  const inventoryActive = pathname.startsWith("/inventory");
 
   return (
     <>
@@ -166,7 +222,9 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     ? analyticsActive
                         : item.href === "/products"
                           ? productsActive
-                          : false;
+                          : item.href === "/inventory"
+                            ? inventoryActive
+                            : false;
             return (
               <div key={item.label}>
                 <Link
@@ -226,6 +284,32 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                       const subActive =
                         subitem.href === "/products"
                           ? pathname === "/products"
+                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
+                      return (
+                        <Link
+                          key={subitem.href}
+                          href={subitem.href}
+                          onClick={onClose}
+                          className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                            subActive
+                              ? "bg-[#1d3d43] text-white"
+                              : "text-[#99afb3] hover:bg-[#0d3035]"
+                          }`}
+                        >
+                          <SubIcon size={12} />
+                          {subitem.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "Inventory" && inventoryActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    {inventoryNav.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive =
+                        subitem.href === "/inventory"
+                          ? pathname === "/inventory"
                           : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
                       return (
                         <Link

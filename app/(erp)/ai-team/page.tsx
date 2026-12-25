@@ -13,10 +13,10 @@ import {
 
 export default function AITeamPage() {
   return (
-    <div className="max-w-[1316px] px-[40px] pb-12 pt-[35px] text-[#e8edf4]">
+    <div className="mx-auto max-w-[1710px] px-[30px] pb-12 pt-[32px] text-white">
           <AIPageHeader />
 
-          <div className="mt-[52px]">
+          <div className="mt-[26px]">
             <MarketingHeadPanel />
           </div>
 
@@ -30,12 +30,12 @@ export default function AITeamPage() {
             <AIChiefOfStaffCard />
           </div>
 
-          <div className="mt-[300px]">
+          <div className="mt-[22px]">
             <MarketingHeadDetails />
           </div>
 
-          <section className="mt-[16px] rounded-[8px] border border-[#343b45] bg-[#171b22] px-[16px] py-[14px]">
-            <p className="text-[11px] font-semibold text-[#e8edf4]">Supervisor</p>
+          <section className="mt-[16px] rounded-[8px] border border-[#15383d] bg-[#08252a] px-[26px] py-[22px]">
+            <p className="text-[11px] font-semibold text-[#f1d46a]">Supervisor</p>
             <p className="mt-2 text-[10px] leading-5 text-[#9aa6b5]">
               Checks every hour for stuck work, reminds you of questions left waiting, reports work
               blocked on AI credit, sets aside work that stopped halfway and starts again an agent
@@ -56,7 +56,7 @@ export default function AITeamPage() {
             </p>
           </div>
 
-          <section className="mt-[16px] rounded-[8px] border border-[#343b45] bg-[#171b22] px-[16px] py-[16px]">
+          <section className="mt-[16px] rounded-[8px] border border-[#15383d] bg-[#08252a] px-[26px] py-[22px]">
             <div className="flex items-start gap-3">
               <span className="grid size-10 place-items-center rounded-[7px] bg-[#dbe4e8] text-[#5f7180]">
                 <Sparkles size={18} />
@@ -86,7 +86,7 @@ export default function AITeamPage() {
             </div>
           </section>
 
-          <section className="mt-[16px] rounded-[8px] border border-[#343b45] bg-[#171b22] px-[16px] py-[16px]">
+          <section className="mt-[16px] rounded-[8px] border border-[#15383d] bg-[#08252a] px-[26px] py-[22px]">
             <div className="flex items-center">
               <div>
                 <p className="text-[12px] font-semibold text-[#e8edf4]">
@@ -103,13 +103,13 @@ export default function AITeamPage() {
             </div>
           </section>
 
-          <section className="mt-[16px] rounded-[8px] border border-[#343b45] bg-[#171b22] px-[16px] py-[16px]">
+          <section className="mt-[16px] rounded-[8px] border border-[#15383d] bg-[#08252a] px-[26px] py-[22px]">
             <p className="text-[11px] font-semibold text-[#e8edf4]">Needs your answer</p>
-            <p className="mt-3 rounded-[5px] border border-[#343b45] bg-[#0d1117] px-3 py-3 text-[10px] text-[#9aa6b5]">
+            <p className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3 text-[10px] text-[#97aeb2]">
               All clear. Your agents will tell you when something needs you.
             </p>
             <p className="mt-4 text-[11px] font-semibold text-[#e8edf4]">Done for you lately</p>
-            <p className="mt-3 rounded-[5px] border border-[#343b45] bg-[#0d1117] px-3 py-3 text-[10px] text-[#9aa6b5]">
+            <p className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3 text-[10px] text-[#97aeb2]">
               Nothing yet. When your agents are on, what they do for you shows here.
             </p>
             <div className="mt-4 flex gap-5 text-[10px] text-[#e8edf4]">
