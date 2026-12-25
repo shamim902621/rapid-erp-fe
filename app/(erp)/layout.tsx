@@ -34,8 +34,8 @@ const mainNav: Array<{ label: string; icon: LucideIcon; href?: string }> = [
   { label: "Analytics", icon: Volume2, href: "/analytics" },
   { label: "Products", icon: Package, href: "/products" },
   { label: "Inventory", icon: Boxes, href: "/inventory" },
-  { label: "Purchasing", icon: ShoppingCart },
-  { label: "Sales", icon: CircleDollarSign },
+  { label: "Purchasing", icon: ShoppingCart, href: "/purchasing" },
+  { label: "Sales", icon: CircleDollarSign, href: "/sales" },
   { label: "Point of Sale", icon: Store },
   { label: "E-commerce", icon: Grid2X2 },
   { label: "Accounting", icon: Landmark },
@@ -91,6 +91,44 @@ const inventoryNav = [
   { label: "Markdown ideas", href: "/inventory/markdown", icon: TagIcon },
   { label: "Range planner", href: "/inventory/range-planner", icon: CalendarIcon },
   { label: "Analytics", href: "/inventory/analytics", icon: Volume2 },
+];
+
+const purchasingNav = [
+  { label: "Requisitions", href: "/purchasing/requisitions", icon: ClipboardCheck },
+  { label: "Quotation requests", href: "/purchasing/rfqs", icon: FileText },
+  { label: "Purchase orders", href: "/purchasing", icon: ShoppingCart },
+  { label: "Waiting for me", href: "/purchasing/approvals", icon: CircleDollarSign },
+  { label: "Replenishment plan", href: "/purchasing/replenish", icon: LightbulbIcon },
+  { label: "Reorder", href: "/purchasing/reorder", icon: ListIcon },
+  { label: "Shipments", href: "/purchasing/shipments", icon: TransferIcon },
+  { label: "Goods receipts", href: "/purchasing/receipts", icon: Boxes },
+  { label: "Supplier invoices", href: "/purchasing/invoices", icon: FileText },
+  { label: "Returns to suppliers", href: "/purchasing/returns", icon: TransferIcon },
+  { label: "Supplier debit notes", href: "/purchasing/debit-notes", icon: FileText },
+  { label: "Supplier credit notes", href: "/purchasing/credit-notes", icon: FileText },
+  { label: "Supplier rebates", href: "/purchasing/rebates", icon: PercentIcon },
+  { label: "Supplier claims", href: "/purchasing/claims", icon: AlertIcon },
+  { label: "Suppliers", href: "/purchasing/suppliers", icon: Users },
+  { label: "Costing - bills of materials", href: "/purchasing/costing", icon: RulerIcon },
+  { label: "Trade finance", href: "/purchasing/finance", icon: Landmark },
+  { label: "Supplier statement checks", href: "/purchasing/reconcile", icon: ClipboardCheck },
+  { label: "Analytics", href: "/purchasing/analytics", icon: Volume2 },
+];
+
+const salesNav = [
+  { label: "Home", href: "/sales", icon: LayoutDashboard },
+  { label: "Quotations", href: "/sales/quotations", icon: FileText },
+  { label: "Proforma invoices", href: "/sales/proforma", icon: FileText },
+  { label: "Sales orders", href: "/sales/orders", icon: ShoppingCart },
+  { label: "Waiting for me", href: "/sales/approvals", icon: CircleDollarSign },
+  { label: "Deliveries", href: "/sales/deliveries", icon: TransferIcon },
+  { label: "Deliveries and installations", href: "/sales/schedule", icon: CalendarIcon },
+  { label: "Delivery slots", href: "/sales/delivery-slots", icon: CalendarIcon },
+  { label: "My deliveries", href: "/sales/my-deliveries", icon: Users },
+  { label: "Invoices", href: "/sales/invoices", icon: FileText },
+  { label: "Commercial credit notes", href: "/sales/customer-credits", icon: FileText },
+  { label: "Exports", href: "/sales/exports", icon: UploadIcon },
+  { label: "Analytics", href: "/sales/analytics", icon: Volume2 },
 ];
 
 function TrendingIcon({ size = 13 }: { size?: number }) {
@@ -181,6 +219,8 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const analyticsActive = pathname.startsWith("/analytics");
   const productsActive = pathname.startsWith("/products");
   const inventoryActive = pathname.startsWith("/inventory");
+  const purchasingActive = pathname.startsWith("/purchasing");
+  const salesActive = pathname.startsWith("/sales");
 
   return (
     <>
@@ -192,7 +232,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[194px] flex-col bg-[#061d21] transition-transform lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[194px] flex-col bg-[linear-gradient(180deg,#0b2e55,#061b33)] transition-transform lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -224,7 +264,11 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           ? productsActive
                           : item.href === "/inventory"
                             ? inventoryActive
-                            : false;
+                            : item.href === "/purchasing"
+                              ? purchasingActive
+                              : item.href === "/sales"
+                                ? salesActive
+                                : false;
             return (
               <div key={item.label}>
                 <Link
@@ -236,7 +280,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                   className={`mb-[3px] flex h-[40px] w-full items-center gap-3 rounded-[5px] px-[10px] text-left text-[12px] ${
                     active
                       ? "bg-[#235699] text-white"
-                      : "text-[#d6e2e4] hover:bg-[#0d3035]"
+                      : "text-white hover:bg-[#0d3035]"
                   }`}
                 >
                   <span
@@ -267,7 +311,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
                             subActive
                               ? "bg-[#1d3d43] text-white"
-                              : "text-[#99afb3] hover:bg-[#0d3035]"
+                              : "text-white hover:bg-[#0d3035]"
                           }`}
                         >
                           <SubIcon size={12} />
@@ -293,7 +337,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
                             subActive
                               ? "bg-[#1d3d43] text-white"
-                              : "text-[#99afb3] hover:bg-[#0d3035]"
+                              : "text-white hover:bg-[#0d3035]"
                           }`}
                         >
                           <SubIcon size={12} />
@@ -319,7 +363,59 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                           className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
                             subActive
                               ? "bg-[#1d3d43] text-white"
-                              : "text-[#99afb3] hover:bg-[#0d3035]"
+                              : "text-white hover:bg-[#0d3035]"
+                          }`}
+                        >
+                          <SubIcon size={12} />
+                          {subitem.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "Purchasing" && purchasingActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    {purchasingNav.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive =
+                        subitem.href === "/purchasing"
+                          ? pathname === "/purchasing"
+                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
+                      return (
+                        <Link
+                          key={subitem.href}
+                          href={subitem.href}
+                          onClick={onClose}
+                          className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                            subActive
+                              ? "bg-[#1d3d43] text-white"
+                              : "text-white hover:bg-[#0d3035]"
+                          }`}
+                        >
+                          <SubIcon size={12} />
+                          {subitem.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "Sales" && salesActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    {salesNav.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive =
+                        subitem.href === "/sales"
+                          ? pathname === "/sales"
+                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
+                      return (
+                        <Link
+                          key={subitem.href}
+                          href={subitem.href}
+                          onClick={onClose}
+                          className={`mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                            subActive
+                              ? "bg-[#1d3d43] text-white"
+                              : "text-white hover:bg-[#0d3035]"
                           }`}
                         >
                           <SubIcon size={12} />
