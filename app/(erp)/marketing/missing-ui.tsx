@@ -1,6 +1,6 @@
 "use client";
 
-import { MarketingHeader } from "./components";
+import { MarketingHeader, SEOLayout } from "./components";
 
 function Metrics({ items }: { items: [string, string][] }) {
   return (
@@ -164,98 +164,127 @@ export function TeamWebsiteLeadsPage() {
   );
 }
 
-function SEOLayout({
-  tab,
-  children,
-}: {
-  tab: string;
-  children: React.ReactNode;
-}) {
-  const tabs = ["Overview", "Keywords", "Website check", "Product descriptions", "Website leads"];
-  return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="SEO" />
-      <Metrics items={[["Website check", "-"], ["Your keywords", "0"], ["Fixes waiting", "0"], ["Published", "0"]]} />
-      <div className="mt-5 flex flex-wrap gap-5 border-b border-[#15383d]">
-        {tabs.map((item) => (
-          <span key={item} className={`pb-3 text-[10px] ${item === tab ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>{item}</span>
-        ))}
-      </div>
-      <div className="mt-5 grid gap-5 xl:grid-cols-[300px_1fr]">
-        <aside className="space-y-4">
-          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
-            <p className="text-[10px] font-semibold">SEO</p>
-            <p className="mt-2 text-[10px] text-[#789096]">Your website is not checked yet</p>
-            <button className="mt-4 h-[34px] w-full rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold">Website check</button>
-            <button className="mt-2 h-[34px] w-full rounded-[5px] border border-[#15383d] text-[10px]">Your keywords</button>
-          </section>
-          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
-            <p className="text-[10px] font-semibold">Next steps</p>
-            <p className="mt-3 text-[9px] text-[#789096]">Switch on paid AI</p>
-          </section>
-        </aside>
-        <div>{children}</div>
-      </div>
-    </div>
-  );
-}
-
 export function SEOWebsitePage() {
   return (
-    <SEOLayout tab="Website check">
-      <Panel title="Website check">
-        <p className="text-[10px] leading-4 text-[#789096]">
-          Each week the SEO agent reads your website the way a search engine does and lists what to fix.
-        </p>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
+    <SEOLayout active="Website check">
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <div className="flex items-center">
+          <div>
+            <p className="text-[11px] font-semibold text-[#f1d46a]">Website check</p>
+            <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+              Each week the SEO agent reads your website the way a search engine does and lists what to fix.
+            </p>
+            <p className="mt-2 text-[9px] text-[#789096]">Add your website in the brand profile</p>
+          </div>
+          <button className="ml-auto h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Check the website now</button>
+        </div>
+      </section>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[11px] font-semibold text-[#f1d46a]">Where you stand</p>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
           <DashboardCard title="Google check" description="Not checked yet." />
           <DashboardCard title="Named by AI assistants" description="Not checked yet." />
         </div>
-        <div className="mt-4 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
-          <p className="text-[10px] font-semibold">What happens next</p>
-          <p className="mt-2 text-[9px] leading-4 text-[#789096]">
-            Add your website to the brand profile. The agent can check it once a week.
-          </p>
+      </section>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[10px] font-semibold text-[#f1d46a]">What happens next</p>
+        <div className="mt-3 space-y-3">
+          {[
+            ["1. Add your website to the brand profile", "So the agents can check it."],
+            ["2. AI answers are read again to see whether your business is named more often", "MISBA on 1 Jan 2027"],
+          ].map(([title, description]) => (
+            <div key={title} className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+              <p className="text-[10px] font-semibold">{title}</p>
+              <p className="mt-1 text-[9px] text-[#789096]">{description}</p>
+            </div>
+          ))}
         </div>
-      </Panel>
+      </section>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[10px] font-semibold text-[#f1d46a]">Waiting for you</p>
+        <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+          The website agent wrote these fixes, and your Marketing Head reviewed, corrected and approved each one before passing it to you.
+        </p>
+        <p className="mt-3 text-[9px] text-[#789096]">Nothing is waiting for you.</p>
+      </section>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[10px] font-semibold text-[#f1d46a]">How fixes reach your website</p>
+        <div className="mt-3 space-y-3">
+          {[
+            ["Guide my web team", "MISBA gives a team every change: the page, what is there now, what to change it to, and how."],
+            ["MISBA updates my website", "MISBA makes changes on your website itself and keeps the old text."],
+          ].map(([title, description]) => (
+            <div key={title} className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+              <p className="text-[10px] font-semibold">{title}</p>
+              <p className="mt-1 text-[9px] leading-4 text-[#789096]">{description}</p>
+            </div>
+          ))}
+        </div>
+        <button className="mt-3 h-[30px] rounded-[5px] bg-[#4bad4b] px-3 text-[9px] font-semibold">Save</button>
+      </section>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[10px] font-semibold text-[#f1d46a]">Your Google figures (Search Console and Google Analytics)</p>
+        <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+          Connect your own Google account, read-only, and the web analytics agent reads your real figures every day.
+        </p>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-[9px] font-semibold text-[#dce5e6]">Before you connect: what you need</summary>
+          <p className="mt-2 text-[9px] leading-4 text-[#789096]">A Google account that can read the website in Search Console and Analytics.</p>
+        </details>
+        <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[9px]">Connect Google</button>
+      </section>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[10px] font-semibold text-[#f1d46a]">Full details of the last check</p>
+        <p className="mt-3 text-[9px] text-[#789096]">No check yet. It runs each week once the agents on and your website is in the brand profile.</p>
+      </section>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <div className="flex items-center">
+          <p className="text-[10px] font-semibold text-[#f1d46a]">In AI answers</p>
+          <button className="ml-auto h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[9px]">Check AI answers now</button>
+        </div>
+        <p className="mt-2 text-[9px] text-[#789096]">No reading yet. It runs each month once the AI search agent is hired.</p>
+      </section>
     </SEOLayout>
   );
 }
 
 export function SEOProductsPage() {
   return (
-    <SEOLayout tab="Product descriptions">
-      <Panel title="Product titles for Google">
-        <p className="text-[10px] leading-4 text-[#789096]">
-          For each product you sell online, the product SEO agent drafts what Google shows: the page title and snippet, a full description and a name.
+    <SEOLayout active="Product descriptions">
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[11px] font-semibold text-[#f1d46a]">Product texts for Google</p>
+        <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+          For each product you sell online, the product SEO agent drafts what Google shows: the page title and snippet,
+          a full description and an Arabic description when you write in Arabic.
         </p>
-        <div className="mt-4 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
-          <p className="text-[10px] font-semibold">No product is sold in your online store yet</p>
-          <p className="mt-2 text-[9px] text-[#789096]">Sell a product in the online store or add it to a product.</p>
-        </div>
-      </Panel>
+        <p className="mt-3 text-[9px] text-[#789096]">No product is sold in your online store yet (tick Sell in the online store on a product).</p>
+      </section>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[9px] leading-4 text-[#789096]">
+          Every online product has its Google title, snippet, description and picture words.
+        </p>
+      </section>
     </SEOLayout>
   );
 }
 
 export function SEOLeadsPage() {
   return (
-    <SEOLayout tab="Website leads">
-      <Panel title="Count your website leads">
-        <p className="text-[10px] leading-4 text-[#789096]">
+    <SEOLayout active="Website leads">
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[11px] font-semibold text-[#f1d46a]">Count your website leads</p>
+        <p className="mt-2 text-[9px] leading-4 text-[#789096]">
           When someone sends an enquiry from your website, Google Analytics should then generate_lead.
         </p>
         <div className="mt-4 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
           <p className="text-[10px] font-semibold">Your website uses Google Tag Manager</p>
-          <p className="mt-2 text-[9px] leading-4 text-[#789096]">
-            Add the generate_lead event to your tag, then publish the change.
-          </p>
+          <p className="mt-2 text-[9px] leading-4 text-[#789096]">Add the generate_lead event to your tag, then publish the change.</p>
         </div>
         <div className="mt-4 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
           <p className="text-[10px] font-semibold">Your website has only the Google tag</p>
           <p className="mt-2 text-[9px] text-[#789096]">Add the event line below the Google tag.</p>
         </div>
-      </Panel>
+      </section>
     </SEOLayout>
   );
 }

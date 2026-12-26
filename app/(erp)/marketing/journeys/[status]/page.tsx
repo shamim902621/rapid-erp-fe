@@ -6,6 +6,10 @@ export function generateStaticParams() {
     { status: "paused" },
     { status: "draft" },
     { status: "ended" },
+    { status: "messages" },
+    { status: "replies" },
+    { status: "audiences" },
+    { status: "settings" },
   ];
 }
 

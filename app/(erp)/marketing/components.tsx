@@ -118,6 +118,69 @@ function CampaignTabs({ active }: { active: string }) {
   );
 }
 
+function CampaignSidebar() {
+  return (
+    <aside className="space-y-5">
+      <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <div className="flex items-start gap-3">
+          <span className="size-10 shrink-0 rounded-[7px] bg-[linear-gradient(135deg,#ff4f85,#8d35c8)]" />
+          <div>
+            <p className="text-[9px] font-semibold text-[#789096]">LATEST CAMPAIGN</p>
+            <p className="mt-1 text-[10px] font-semibold">No campaigns yet</p>
+          </div>
+        </div>
+        <p className="mt-4 text-[9px] leading-4 text-[#789096]">
+          Campaigns are shown here when a plan has paid items in force.
+        </p>
+        <Link
+          href="/marketing/campaigns/new"
+          className="mt-4 flex h-[34px] w-full items-center justify-center rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold"
+        >
+          + New campaign
+        </Link>
+        <Link
+          href="/marketing"
+          className="mt-3 flex h-[34px] w-full items-center justify-center rounded-[5px] border border-[#15383d] bg-[#061d21] text-[10px] font-semibold"
+        >
+          Plan next week
+        </Link>
+      </section>
+      <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+        <div className="mt-3 flex items-center gap-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
+          <span className="size-4 shrink-0 rounded-full border-2 border-[#ff8a3d]" />
+          <div>
+            <p className="text-[10px] font-semibold">Switch on paid AI</p>
+            <p className="mt-1 text-[8px] text-[#ff8a3d]">Stops the whole team</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  );
+}
+
+function CampaignShell({
+  active,
+  children,
+}: {
+  active: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="px-[30px] pb-12 pt-[30px]">
+      <MarketingHeader title="Campaigns" />
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <CampaignSidebar />
+        <main className="min-w-0">
+          <Metrics items={[["Live campaigns", "0"], ["Drafts", "0"], ["Waiting approval", "0"], ["Posts sent - 7 days", "0"]]} />
+          <CampaignTabs active={active} />
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
+
 export function MarketingHomePage() {
   const [tab, setTab] = useState("Today");
   const steps = [
@@ -517,10 +580,7 @@ export function MarketingTeamPage() {
 
 export function CampaignsPage() {
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Campaigns" />
-      <Metrics items={[["Live campaigns", "0"], ["Drafts", "0"], ["Waiting approval", "0"], ["Posts sent - 7 days", "0"]]} />
-      <CampaignTabs active="All campaigns" />
+    <CampaignShell active="All campaigns">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a]">
         <div className="flex h-[52px] items-center border-b border-[#15383d] px-4">
           <p className="text-[11px] font-semibold text-[#f1d46a]">Latest campaign</p>
@@ -531,7 +591,7 @@ export function CampaignsPage() {
         </div>
         <p className="py-8 text-center text-[10px] text-[#789096]">No campaigns yet.</p>
       </section>
-    </div>
+    </CampaignShell>
   );
 }
 
@@ -595,10 +655,7 @@ export function CampaignWizardPage() {
 export function CalendarPage() {
   const days = [30, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 1, 2, 3];
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Campaigns" />
-      <Metrics items={[["Live campaigns", "0"], ["Drafts", "0"], ["Waiting approval", "0"], ["Posts sent - 7 days", "0"]]} />
-      <CampaignTabs active="Calendar" />
+    <CampaignShell active="Calendar">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
         <div className="flex items-center"><p className="text-[11px] font-semibold">December 2026</p><div className="ml-auto flex gap-2"><button className="h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Previous month</button><button className="h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">This month</button><button className="h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Next month</button></div></div>
         <div className="mt-4 grid grid-cols-7 gap-px overflow-hidden rounded-[5px] bg-[#15383d]">
@@ -606,16 +663,13 @@ export function CalendarPage() {
           {days.map((day, index) => <div key={`${day}-${index}`} className="min-h-[74px] bg-[#061d21] px-2 py-2 text-[9px] text-[#789096]">{day}</div>)}
         </div>
       </section>
-    </div>
+    </CampaignShell>
   );
 }
 
 export function AdsPage() {
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Campaigns" />
-      <Metrics items={[["Live campaigns", "0"], ["Drafts", "0"], ["Waiting approval", "0"], ["Posts sent - 7 days", "0"]]} />
-      <CampaignTabs active="Paid ads" />
+    <CampaignShell active="Paid ads">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
         <p className="text-[11px] font-semibold text-[#f1d46a]">Paid ads (Google Ads and Meta ads)</p>
         <p className="mt-3 text-[10px] leading-4 text-[#789096]">
@@ -662,16 +716,13 @@ export function AdsPage() {
           <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Connect Meta</button>
         </Panel>
       </section>
-    </div>
+    </CampaignShell>
   );
 }
 
 export function AdsInCampaignsPage() {
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Campaigns" />
-      <Metrics items={[["Live campaigns", "0"], ["Drafts", "0"], ["Waiting approval", "0"], ["Posts sent - 7 days", "0"]]} />
-      <CampaignTabs active="Ads in campaigns" />
+    <CampaignShell active="Ads in campaigns">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
         <p className="text-[10px] font-semibold">Total ad budgets (all campaigns): AED 0.00</p>
         <p className="mt-2 text-[9px] leading-4 text-[#789096]">
@@ -686,16 +737,13 @@ export function AdsInCampaignsPage() {
         </div>
         <p className="py-8 text-center text-[10px] text-[#789096]">No ads yet.</p>
       </section>
-    </div>
+    </CampaignShell>
   );
 }
 
 export function BudgetPage() {
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Campaigns" />
-      <Metrics items={[["Live campaigns", "0"], ["Drafts", "0"], ["Waiting approval", "0"], ["Posts sent - 7 days", "0"]]} />
-      <CampaignTabs active="Budget" />
+    <CampaignShell active="Budget">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
         <p className="text-[10px] text-[#789096]">Propose a budget for the upcoming months. The total is split by how your own sales rose and fell through the year.</p>
         <div className="mt-4 grid gap-3 md:grid-cols-4">
@@ -704,21 +752,18 @@ export function BudgetPage() {
         <button className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Show the plan</button>
         <Panel title="Saved plans"><p className="text-[10px] text-[#789096]">No saved plans yet.</p></Panel>
       </section>
-    </div>
+    </CampaignShell>
   );
 }
 
 export function AnalystPage() {
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Campaigns" />
-      <Metrics items={[["Live campaigns", "0"], ["Drafts", "0"], ["Waiting approval", "0"], ["Posts sent - 7 days", "0"]]} />
-      <CampaignTabs active="How campaigns did" />
+    <CampaignShell active="How campaigns did">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
         <p className="text-[10px] leading-4 text-[#789096]">Your Marketing Head reads your campaign results, and the AI analyst reads the figures and tells you what to do next.</p>
         <p className="mt-8 text-center text-[10px] text-[#789096]">No campaign with spend or leads in this period.</p>
       </section>
-    </div>
+    </CampaignShell>
   );
 }
 
@@ -803,100 +848,427 @@ export function CreativePage() {
     <div className="px-[30px] pb-12 pt-[30px]">
       <MarketingHeader title="Creative" />
       <Metrics items={[["Designs", "0"], ["Pictures and videos", "0"], ["Posts sent - 7 days", "0"], ["Drafts", "0"]]} />
-      <div className="mt-5 flex gap-5 border-b border-[#15383d]">
-        {["Picture designs", "Write a post", "Picture library"].map((item) => <button key={item} onClick={() => setTab(item)} className={`pb-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>{item}</button>)}
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="space-y-5">
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <div className="flex items-start gap-3">
+              <span className="size-10 shrink-0 rounded-[7px] bg-[linear-gradient(135deg,#6d58df,#a647d8)]" />
+              <div>
+                <p className="text-[9px] font-semibold text-[#789096]">LATEST DESIGN</p>
+                <p className="mt-1 text-[10px] font-semibold">No designs yet</p>
+              </div>
+            </div>
+            <p className="mt-4 text-[9px] leading-4 text-[#789096]">
+              Designs are shown here when a plan has creative items in force.
+            </p>
+            <button
+              type="button"
+              onClick={() => setTab("Write a post")}
+              className="mt-4 h-[34px] w-full rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold"
+            >
+              Write a post
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("Picture library")}
+              className="mt-3 h-[34px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] text-[10px] font-semibold"
+            >
+              Picture library
+            </button>
+          </section>
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+            <div className="mt-3 flex items-center gap-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
+              <span className="size-4 shrink-0 rounded-full border-2 border-[#ff8a3d]" />
+              <div>
+                <p className="text-[10px] font-semibold">Switch on paid AI</p>
+                <p className="mt-1 text-[8px] text-[#ff8a3d]">Stops the whole team</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+        <main className="min-w-0">
+          <div className="flex gap-5 border-b border-[#15383d]">
+            {["Picture designs", "Write a post", "Picture library"].map((item) => <button key={item} onClick={() => setTab(item)} className={`pb-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>{item}</button>)}
+          </div>
+          <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[11px] font-semibold text-[#f1d46a]">New design</p>
+            <div className="mt-4 grid gap-3 md:grid-cols-3">
+              <Field label="Name"/><label className="text-[10px]">Size<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Square post (1080 × 1080)</option></select></label><label className="text-[10px]">Layout<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Photo with words</option></select></label>
+            </div>
+            <button className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Start the design</button>
+            <Panel title="Your designs"><p className="text-[10px] text-[#789096]">No designs yet.</p></Panel>
+          </section>
+        </main>
       </div>
-      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
-        <p className="text-[11px] font-semibold text-[#f1d46a]">New design</p>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          <Field label="Name"/><label className="text-[10px]">Size<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Square post (1080 × 1080)</option></select></label><label className="text-[10px]">Layout<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Photo with words</option></select></label>
-        </div>
-        <button className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Start the design</button>
-        <Panel title="Your designs"><p className="text-[10px] text-[#789096]">No designs yet.</p></Panel>
-      </section>
+    </div>
+  );
+}
+
+function JourneyTabs({ active }: { active: string }) {
+  const tabs = [
+    ["Journeys", "/marketing/journeys"],
+    ["Messages to send", "/marketing/journeys/messages"],
+    ["Replies", "/marketing/journeys/replies"],
+    ["Ad audiences", "/marketing/journeys/audiences"],
+    ["Settings", "/marketing/journeys/settings"],
+  ];
+  return (
+    <div className="mt-5 flex flex-wrap gap-5 border-b border-[#15383d]">
+      {tabs.map(([label, href]) => (
+        <Link key={label} href={href} className={`pb-3 text-[10px] ${active === label ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>
+          {label}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function JourneyShell({ active, children }: { active: string; children: React.ReactNode }) {
+  return (
+    <div className="px-[30px] pb-12 pt-[30px]">
+      <MarketingHeader title="Journeys" action="New journey" />
+      <Metrics items={[["Live journeys", "0"], ["People on a journey", "0"], ["Reached the goal - 30 days", "0"], ["Drafts", "0"]]} />
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="space-y-5">
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <div className="flex items-center gap-3">
+              <span className="size-10 rounded-[7px] bg-[#12a3b1]" />
+              <div>
+                <p className="text-[9px] font-semibold text-[#789096]">LATEST JOURNEY</p>
+                <p className="mt-1 text-[10px] font-semibold">No journeys yet</p>
+              </div>
+            </div>
+            <p className="mt-4 text-[9px] leading-4 text-[#789096]">
+              Start one from a ready path below or from a blank one.
+            </p>
+            <Link href="/marketing/journeys/new/welcome" className="mt-4 flex h-[34px] items-center justify-center rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold">
+              New journey
+            </Link>
+          </section>
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+            <div className="mt-3 flex items-center gap-3">
+              <span className="size-4 rounded-full border-2 border-[#ff8a3d]" />
+              <div><p className="text-[10px] font-semibold">Switch on paid AI</p><p className="text-[8px] text-[#ff8a3d]">Stops the whole team</p></div>
+            </div>
+          </section>
+        </aside>
+        <main>
+          <JourneyTabs active={active} />
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
 
 export function JourneysPage() {
   const [tab, setTab] = useState("All");
+  const [openCategory, setOpenCategory] = useState("Welcome and loyalty");
   const ready = [
-    ["Welcome and loyalty", "Welcome a new customer — WhatsApp welcome — wait 7 days"],
-    ["Customer anniversary", "The day they joined — email thanks with an offer"],
-    ["Make big spenders VIP", "Every day for a segment — tag vip"],
-    ["Win back quiet customers", "Every day for a segment — email — wait 7 days"],
-    ["After a sale", "Order delivered — ask for a review"],
-    ["Delivery and service", "Order delivered — wait 1 day"],
-    ["Money and credit", "Payment overdue — email reminder"],
-    ["Online store", "Abandoned cart — WhatsApp"],
-  ];
+    ["Welcome and loyalty", [
+      ["Welcome a new customer", "WhatsApp welcome — wait 7 days — no purchase yet"],
+      ["Thank you for the first purchase", "WhatsApp thank you and ask for a review — wait 2 days"],
+      ["Birthday treat", "WhatsApp wishes with a treat — tag birthday offer"],
+      ["Customer anniversary", "The day they joined — email thanks with an offer"],
+      ["Make big spenders VIP", "Every day for a segment — tag vip"],
+      ["Win back quiet customers", "Every day for a segment — email — wait 7 days"],
+    ]],
+    ["After a sale", [
+      ["Thank you after a purchase", "Buy an item — wait 1 day — WhatsApp thank you"],
+      ["Bought X, offer Y", "Buy an item — wait 3 days — offer"],
+      ["Time to restock", "Buy an item — wait 30 days — WhatsApp"],
+      ["Survey after a purchase", "Buy an item — wait 1 day — WhatsApp survey"],
+      ["Win them back after a return", "Returns goods — wait 3 days — WhatsApp offer"],
+      ["Quotation follow-up", "Quotation without an answer for 3 days — tell the sales agent"],
+      ["Layaway reminder", "Layaway due in 3 days — SMS reminder"],
+      ["Enjoy your purchase", "Layaway collected — wait 2 days — WhatsApp thanks"],
+    ]],
+    ["Delivery and service", [
+      ["Review after delivery", "Order delivered — wait 3 days — WhatsApp asks for a review"],
+      ["Delivery reminder", "Delivery tomorrow — SMS reminder"],
+      ["Warranty ending: extend it", "Warranty ends in 30 days — WhatsApp extended warranty offer"],
+      ["How did we do?", "Case closed — wait 1 day — WhatsApp asks how it went"],
+      ["Ask happy customers for a review", "Give a good survey score — wait 1 hour — WhatsApp with link"],
+      ["Thank you for the review", "Gives a review — WhatsApp thanks"],
+    ]],
+    ["Money and credit", [
+      ["Payment reminder", "Payment overdue — email reminder"],
+      ["Bounced cheque", "Cheque bounced — tell the sales agent"],
+    ]],
+    ["Online store", [
+      ["Abandoned cart", "Leaves the cart — browser push — wait 1 day"],
+      ["Looked but did not buy", "Looks at an item online — wait 1 day — not bought"],
+      ["Thank you for ordering online", "Orders online — wait 1 day — WhatsApp"],
+      ["A/B test two offers", "An invoiced item — wait 2 days — A/B split"],
+    ]],
+    ["More", [
+      ["New year greetings", "On the day — WhatsApp greeting"],
+      ["Chinese New Year greetings", "On the day — WhatsApp greeting"],
+      ["Ramadan season", "7 days before — WhatsApp offer"],
+      ["Valentine's Day offers", "2 days before — WhatsApp offer"],
+    ]],
+    ["Occasions", [
+      ["New Year greetings", "On the day — WhatsApp greeting"],
+      ["Chinese New Year greetings", "On the day — WhatsApp greeting"],
+      ["Ramadan season", "7 days before — WhatsApp offer"],
+      ["Valentine's Day offers", "2 days before — WhatsApp offer"],
+      ["Eid al-Fitr greetings", "On the day — WhatsApp greeting"],
+      ["Mother's Day offers", "2 days before — WhatsApp offer"],
+      ["Eid al-Adha greetings", "On the day — WhatsApp greeting"],
+      ["Islamic New Year greetings", "On the day — WhatsApp greeting"],
+      ["The Prophet's Birthday greetings", "On the day — WhatsApp greeting"],
+      ["Emirati Women's Day greetings", "On the day — WhatsApp greeting"],
+      ["Flag Day greetings", "On the day — WhatsApp greeting"],
+      ["White Friday offers", "2 days before — WhatsApp offer"],
+      ["Commemoration Day greetings", "On the day — WhatsApp greeting"],
+      ["UAE National Day offers", "3 days before — WhatsApp offer"],
+      ["Christmas greetings", "On the day — WhatsApp greeting"],
+      ["Back to school season", "7 days before — email with the season's packs"],
+      ["Dubai Shopping Festival offers", "3 days before — WhatsApp offer"],
+      ["Dubai Summer Surprises offers", "3 days before — WhatsApp offer"],
+      ["Diwali greetings", "On the day — WhatsApp greeting"],
+      ["Year-end sale offers", "3 days before — WhatsApp offer"],
+    ]],
+  ] as const;
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Journeys" action="New journey" />
-      <Metrics items={[["Live journeys", "0"], ["People on a journey", "0"], ["Reached the goal - 30 days", "0"], ["Drafts", "0"]]} />
-      <div className="mt-5 flex gap-5 border-b border-[#15383d]">
-        {["All", "Running", "Paused", "Draft", "Ended"].map((item) => <button key={item} onClick={() => setTab(item)} className={`pb-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>{item}</button>)}
-      </div>
+    <JourneyShell active="Journeys">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a]">
+        <div className="flex items-center gap-3 px-4 py-3">
+          <input placeholder="Search journeys" className="h-[34px] w-full max-w-[420px] rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[10px]" />
+          <Link href="/marketing/journeys/new/welcome" className="ml-auto h-[34px] rounded-[5px] bg-[#4bad4b] px-4 py-2 text-[10px] font-semibold">+ New journey</Link>
+        </div>
+        <div className="flex gap-5 border-b border-[#15383d] px-4 py-3">
+          {["All", "Running", "Paused", "Draft", "Ended"].map((item) => <button key={item} onClick={() => setTab(item)} className={`text-[10px] ${tab === item ? "rounded-[4px] bg-[#4bad4b] px-3 py-1.5" : "text-[#789096]"}`}>{item}</button>)}
+        </div>
         <div className="grid grid-cols-6 border-b border-[#15383d] px-4 py-3 text-[9px] font-semibold text-[#789096]"><span>JOURNEY</span><span>STARTS WHEN</span><span>STEPS</span><span>STATUS</span><span>PEOPLE</span><span>UPDATED</span></div>
         <p className="py-8 text-center text-[10px] text-[#789096]">No journeys yet. Start one from a ready path below or from a blank one.</p>
       </section>
-      <Panel title="Ready paths">
-        <div className="grid gap-3 md:grid-cols-3">
-          {ready.map(([title, description]) => (
-            <button key={title} className="rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3 text-left">
-              <p className="text-[10px] font-semibold">{title}</p>
-              <p className="mt-1 text-[9px] leading-4 text-[#789096]">{description}</p>
-            </button>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[10px] font-semibold text-[#f1d46a]">Ready paths</p>
+        <div className="mt-4 space-y-3">
+          {ready.map(([category, paths]) => (
+            <section key={category} className="rounded-[5px] border border-[#15383d] bg-[#061d21]">
+              <button onClick={() => setOpenCategory(openCategory === category ? "" : category)} className="flex w-full items-center px-3 py-3 text-left text-[10px] font-semibold">
+                <span className="mr-2">{openCategory === category ? "▼" : "▶"}</span>
+                {category} ({paths.length})
+              </button>
+              {openCategory === category && (
+                <div className="grid gap-3 border-t border-[#15383d] p-3 md:grid-cols-3">
+                  {paths.map(([title, description]) => (
+                    <Link key={title} href="/marketing/journeys/new/welcome" className="rounded-[5px] border border-[#15383d] bg-[#08252a] px-3 py-3">
+                      <p className="text-[10px] font-semibold">{title}</p>
+                      <p className="mt-1 text-[9px] leading-4 text-[#789096]">{description}</p>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </section>
           ))}
         </div>
-      </Panel>
-    </div>
+      </section>
+    </JourneyShell>
   );
 }
 
 export function JourneyStatusPage({ status }: { status: string }) {
   const label = status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+  if (status === "messages") {
+    return (
+      <JourneyShell active="Messages to send">
+        <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+          <p className="text-[10px] leading-4 text-[#789096]">Messages go out by themselves once your WhatsApp, email or SMS account is connected. Set up message providers.</p>
+          <p className="mt-8 text-center text-[10px] text-[#789096]">Nothing to send.</p>
+        </section>
+      </JourneyShell>
+    );
+  }
+  if (status === "replies") {
+    return (
+      <JourneyShell active="Replies">
+        <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+          <p className="mt-8 text-center text-[10px] text-[#789096]">No replies yet. They appear here once a provider passes them on.</p>
+        </section>
+      </JourneyShell>
+    );
+  }
+  if (status === "audiences") {
+    return (
+      <JourneyShell active="Ad audiences">
+        <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+          <p className="text-[10px] font-semibold text-[#f1d46a]">New audience</p>
+          <div className="mt-4 flex items-end gap-3">
+            <Field label="Audience name" />
+            <button className="h-[36px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">New audience</button>
+          </div>
+          <div className="mt-5 grid grid-cols-2 border-b border-[#15383d] pb-3 text-[9px] font-semibold text-[#789096]"><span>AUDIENCE NAME</span><span>CUSTOMERS</span></div>
+          <p className="py-8 text-center text-[10px] text-[#789096]">No audiences yet.</p>
+        </section>
+      </JourneyShell>
+    );
+  }
+  if (status === "settings") {
+    return (
+      <JourneyShell active="Settings">
+        <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+          <p className="text-[10px] font-semibold text-[#f1d46a]">Journey settings</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <Field label="Quiet hours from" /><Field label="Quiet hours to" />
+          </div>
+          <p className="mt-2 text-[9px] text-[#789096]">Messages are held during these hours and go when they end.</p>
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
+            <Field label="Most messages per customer in 7 days" /><Field label="They leave items in the online cart" />
+          </div>
+          <button className="mt-5 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Save</button>
+        </section>
+      </JourneyShell>
+    );
+  }
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Journeys" action="New journey" />
-      <Metrics items={[["Live journeys", "0"], ["People on a journey", "0"], ["Reached the goal - 30 days", "0"], ["Drafts", "0"]]} />
+    <JourneyShell active="Journeys">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a]">
         <div className="flex gap-5 border-b border-[#15383d] px-4 py-3 text-[10px]">
           {["All","Running","Paused","Draft","Ended"].map((item) => <span key={item} className={item === label ? "border-b-2 border-[#dce5e6] pb-3" : "text-[#789096]"}>{item}</span>)}
         </div>
         <p className="py-8 text-center text-[10px] text-[#789096]">No journeys in this status.</p>
       </section>
-    </div>
+    </JourneyShell>
   );
 }
 
 export function SurveysPage() {
   const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState("Surveys");
+  const [startFrom, setStartFrom] = useState("NPS");
   return (
     <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Surveys" action="New survey" onAction={() => setOpen(true)} />
-      <Metrics items={[["Live surveys", "0"], ["Answers - 30 days", "0"], ["Live journeys", "0"], ["Segments", "0"]]} />
-      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
-        <p className="text-[11px] font-semibold text-[#f1d46a]">Customer surveys</p>
-        <div className="mt-4 flex gap-5 border-b border-[#15383d]">
-          <button className="border-b-2 border-[#dce5e6] pb-3 text-[10px]">Surveys</button>
-          <button className="pb-3 text-[10px] text-[#789096]">After each moment</button>
-        </div>
-        <div className="mt-5 grid min-h-[180px] place-items-center text-center">
-          <div>
-            <p className="text-[11px] font-semibold">No surveys yet</p>
-            <p className="mt-2 text-[10px] text-[#789096]">Start from a ready form (NPS, satisfaction, effort or three questions) and change it as you like.</p>
-            <button onClick={() => setOpen(true)} className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">+ New survey</button>
-          </div>
-        </div>
-      </section>
+      <MarketingHeader title="Surveys" />
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="space-y-5">
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <div className="flex items-start gap-3">
+              <span className="size-10 shrink-0 rounded-[7px] bg-[linear-gradient(135deg,#ffad29,#ff5b20)]" />
+              <div>
+                <p className="text-[9px] font-semibold text-[#789096]">LATEST SURVEY</p>
+                <p className="mt-1 text-[10px] font-semibold">No surveys yet</p>
+              </div>
+            </div>
+            <p className="mt-4 text-[9px] leading-4 text-[#789096]">
+              Surveys are shown here when a plan has a survey in force.
+            </p>
+            <button
+              type="button"
+              onClick={() => setTab("Surveys")}
+              className="mt-4 h-[34px] w-full rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold"
+            >
+              All surveys
+            </button>
+          </section>
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+            <div className="mt-3 flex items-center gap-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
+              <span className="size-4 shrink-0 rounded-full border-2 border-[#ff8a3d]" />
+              <div>
+                <p className="text-[10px] font-semibold">Switch on paid AI</p>
+                <p className="mt-1 text-[8px] text-[#ff8a3d]">Stops the whole team</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+        <main className="min-w-0">
+          <Metrics items={[["Live surveys", "0"], ["Answers - 30 days", "0"], ["Live journeys", "0"], ["Segments", "0"]]} />
+          <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a]">
+            <div className="flex h-[52px] items-center border-b border-[#15383d] px-4">
+              <div>
+                <p className="text-[11px] font-semibold text-[#f1d46a]">Customer surveys</p>
+                <button className="mt-1 text-[9px] text-[#789096]">See the analytics dashboard</button>
+              </div>
+              <button onClick={() => setOpen(true)} className="ml-auto h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">+ New survey</button>
+            </div>
+            <div className="flex gap-5 border-b border-[#15383d] px-4">
+              {["Surveys", "After each moment"].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => setTab(item)}
+                  className={`pb-3 pt-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+            {tab === "Surveys" ? (
+              <div className="grid min-h-[230px] place-items-center text-center">
+                <div>
+                  <span className="mx-auto grid size-10 place-items-center rounded-[5px] border border-[#789096] text-[#789096]">
+                    <span className="text-[18px]">▤</span>
+                  </span>
+                  <p className="mt-3 text-[11px] font-semibold">No surveys yet</p>
+                  <p className="mt-2 max-w-[430px] text-[10px] leading-4 text-[#789096]">
+                    Start from a ready form (NPS, satisfaction, effort or three questions) and change it as you like.
+                  </p>
+                  <button onClick={() => setOpen(true)} className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">+ New survey</button>
+                </div>
+              </div>
+            ) : (
+              <div className="p-4">
+                <p className="text-[10px] font-semibold text-[#f1d46a]">Surveys after each moment</p>
+                <p className="mt-3 text-[10px] leading-4 text-[#789096]">
+                  A survey can follow any moment a customer is served: a till sale, an invoice, an online order, a delivery,
+                  a return, a visit, an appointment or a resolved complaint. Send it from a journey that starts on that moment,
+                  or print it on till receipts. Each answer counts for the location, store brand and person that served the customer.
+                </p>
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  <div className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                    <p className="text-[10px] font-semibold">Survey on till receipts</p>
+                    <label className="mt-3 block text-[9px] text-[#789096]">None
+                      <select className="mt-2 h-[34px] w-full rounded-[5px] border border-[#15383d] bg-[#08252a] px-3 text-[10px] text-[#dce5e6]">
+                        <option>None</option>
+                      </select>
+                    </label>
+                    <p className="mt-2 text-[8px] leading-4 text-[#789096]">
+                      Print a link to a survey on a till receipt. A short link and a QR code to this survey are printed for the location.
+                    </p>
+                  </div>
+                  <div className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                    <p className="text-[10px] font-semibold">Review page</p>
+                    <label className="mt-3 block text-[9px] text-[#789096]">https://
+                      <input defaultValue="" className="mt-2 h-[34px] w-full rounded-[5px] border border-[#15383d] bg-[#08252a] px-3 text-[10px]" />
+                    </label>
+                    <p className="mt-2 text-[8px] leading-4 text-[#789096]">
+                      Ask happy customers for a review. The link to the Google review page comes first.
+                    </p>
+                  </div>
+                </div>
+                <button className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Save</button>
+              </div>
+            )}
+          </section>
+        </main>
+      </div>
       {open && (
         <Drawer title="New survey" onClose={() => setOpen(false)}>
-          <div className="mt-5 space-y-4">
+          <div className="mt-5">
+            <p className="text-[10px] leading-4 text-[#789096]">
+              Choose a ready form to start from. You can change every question before it goes live.
+            </p>
             <Field label="Survey name"/>
-            <label className="block text-[10px]">Start from<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>NPS: how likely to recommend (0 to 10)</option><option>Satisfaction (CSAT): how happy (1 to 5)</option><option>Effort (CES): how easy it was (1 to 7)</option><option>Three questions</option><option>Blank</option></select></label>
-            <button onClick={() => setOpen(false)} className="h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Create survey</button>
+            <p className="mt-4 text-[10px] font-semibold">Start from</p>
+            <div className="mt-2 space-y-1">
+              {[
+                ["NPS", "NPS: how likely to recommend (0 to 10)"],
+                ["CSAT", "Satisfaction (CSAT): how happy (1 to 5)"],
+                ["CES", "Effort (CES): how easy it was (1 to 7)"],
+                ["Three", "Three questions: a score, what was good, what to improve"],
+                ["Blank", "Blank: my own questions"],
+              ].map(([value, label]) => (
+                <label key={value} className={`flex cursor-pointer items-center gap-3 rounded-[5px] border px-3 py-3 text-[10px] ${startFrom === value ? "border-[#789096] bg-[#0b3137]" : "border-[#15383d]"}`}>
+                  <input type="radio" name="survey-start" checked={startFrom === value} onChange={() => setStartFrom(value)} />
+                  {label}
+                </label>
+              ))}
+            </div>
+            <button onClick={() => setOpen(false)} className="mt-5 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Create survey</button>
           </div>
         </Drawer>
       )}
@@ -908,20 +1280,93 @@ export function SegmentsPage() {
   const [open, setOpen] = useState(false);
   return (
     <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="Segments" action="New segment" onAction={() => setOpen(true)} />
-      <Metrics items={[["Segments", "0"], ["Live journeys", "0"], ["Said yes - 30 days", "0"], ["Said stop - 30 days", "0"]]} />
-      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a]">
-        <div className="grid grid-cols-3 border-b border-[#15383d] px-4 py-3 text-[9px] font-semibold text-[#789096]"><span>NAME</span><span>RULES</span><span>STATUS</span></div>
-        <p className="py-8 text-center text-[10px] text-[#789096]">No segments yet.</p>
-      </section>
+      <MarketingHeader title="Segments" />
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="space-y-5">
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <div className="flex items-start gap-3">
+              <span className="size-10 shrink-0 rounded-[7px] bg-[linear-gradient(135deg,#14b9d1,#1378bd)]" />
+              <div>
+                <p className="text-[9px] font-semibold text-[#789096]">LATEST SEGMENT</p>
+                <p className="mt-1 text-[10px] font-semibold">No segments yet</p>
+              </div>
+            </div>
+            <p className="mt-4 text-[9px] leading-4 text-[#789096]">
+              Segments are made from customer rules. Add one to group customers for journeys and surveys.
+            </p>
+            <button
+              type="button"
+              className="mt-4 h-[34px] w-full rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold"
+            >
+              All segments
+            </button>
+          </section>
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+            <div className="mt-3 flex items-center gap-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
+              <span className="size-4 shrink-0 rounded-full border-2 border-[#ff8a3d]" />
+              <div>
+                <p className="text-[10px] font-semibold">Switch on paid AI</p>
+                <p className="mt-1 text-[8px] text-[#ff8a3d]">Stops the whole team</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+        <main className="min-w-0">
+          <Metrics items={[["Segments", "0"], ["Live journeys", "0"], ["Said yes - 30 days", "0"], ["Said stop - 30 days", "0"]]} />
+          <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a]">
+            <div className="flex h-[52px] items-center border-b border-[#15383d] px-4">
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="ml-auto h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold"
+              >
+                + New segment
+              </button>
+            </div>
+            <div className="grid grid-cols-3 border-b border-[#15383d] px-4 py-3 text-[9px] font-semibold text-[#789096]">
+              <span>NAME</span>
+              <span>RULES</span>
+              <span>STATUS</span>
+            </div>
+            <p className="py-8 text-center text-[10px] text-[#789096]">No segments yet.</p>
+          </section>
+        </main>
+      </div>
       {open && (
         <Drawer title="New segment" onClose={() => setOpen(false)}>
           <div className="mt-5 space-y-4">
-            <Field label="Name"/><Field label="Name (Arabic)"/>
-            <label className="block text-[10px]">Customers who match<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>every rule</option><option>any rule</option></select></label>
-            <button className="h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Add rule</button>
-            <label className="flex items-center gap-2 text-[10px]"><input type="checkbox" defaultChecked/>Active</label>
-            <button onClick={() => setOpen(false)} className="h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Save</button>
+            <Field label="Name" />
+            <Field label="Name (Arabic)" />
+            <label className="block text-[10px]">
+              Customers who match
+              <select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3">
+                <option>every rule</option>
+                <option>any rule</option>
+              </select>
+            </label>
+            <p className="text-[10px] text-[#789096]">No rules: every customer</p>
+            <label className="block text-[10px]">
+              <select className="h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3">
+                <option>Spent</option>
+                <option>Has bought</option>
+                <option>Location</option>
+                <option>Last visit</option>
+              </select>
+            </label>
+            <button className="h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">
+              Add rule
+            </button>
+            <label className="flex items-center gap-2 text-[10px]">
+              <input type="checkbox" defaultChecked />
+              Active
+            </label>
+            <button
+              onClick={() => setOpen(false)}
+              className="h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold"
+            >
+              Save
+            </button>
           </div>
         </Drawer>
       )}
@@ -933,22 +1378,116 @@ export function ConsentPage() {
   return (
     <div className="px-[30px] pb-12 pt-[30px]">
       <MarketingHeader title="Consent" />
-      <Metrics items={[["Said yes - 30 days", "0"], ["Said stop - 30 days", "0"], ["Segments", "0"], ["Live journeys", "0"]]} />
-      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
-        <p className="text-[11px] font-semibold text-[#f1d46a]">Record a choice</p>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <div><label className="text-[10px]">Customer</label><div className="mt-2 flex h-[36px] items-center rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[10px]"><Search size={13} className="mr-2"/>Search</div></div>
-          <label className="text-[10px]">Channel<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Email</option></select></label>
-          <label className="text-[10px]">Choice<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Agreed</option></select></label>
-          <label className="text-[10px]">How it was given<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>In the store</option></select></label>
-        </div>
-        <label className="mt-4 block text-[10px]">Note<textarea rows={3} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-        <button className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Save</button>
-      </section>
-      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
-        <p className="text-[11px] font-semibold text-[#f1d46a]">Unsubscribed (0)</p>
-        <p className="mt-3 text-[10px] text-[#789096]">Nobody has unsubscribed.</p>
-      </section>
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="space-y-5">
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <div className="flex items-start gap-3">
+              <span className="size-10 shrink-0 rounded-[7px] bg-[linear-gradient(135deg,#58a6be,#374f80)]" />
+              <div>
+                <p className="text-[9px] font-semibold text-[#789096]">CONSENT</p>
+                <p className="mt-1 text-[10px] font-semibold">Who agreed to hear from you</p>
+              </div>
+            </div>
+            <p className="mt-4 text-[9px] leading-4 text-[#789096]">
+              Only customers who agreed to a channel can be sent messages on it. The latest choice counts.
+            </p>
+            <div className="mt-4 space-y-3 border-t border-[#15383d] pt-4">
+              <p className="flex justify-between text-[9px] text-[#789096]">
+                Said yes, 30 days <span className="text-[#dce5e6]">0</span>
+              </p>
+              <p className="flex justify-between text-[9px] text-[#789096]">
+                Said stop, 30 days <span className="text-[#dce5e6]">0</span>
+              </p>
+            </div>
+            <button
+              type="button"
+              className="mt-4 h-[34px] w-full rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold"
+            >
+              Open consent
+            </button>
+            <button
+              type="button"
+              className="mt-3 h-[34px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] text-[10px] font-semibold"
+            >
+              Segments
+            </button>
+          </section>
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+            <div className="mt-3 flex items-center gap-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
+              <span className="size-4 shrink-0 rounded-full border-2 border-[#ff8a3d]" />
+              <div>
+                <p className="text-[10px] font-semibold">Switch on paid AI</p>
+                <p className="mt-1 text-[8px] text-[#ff8a3d]">Stops the whole team</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+        <main className="min-w-0">
+          <Metrics items={[["Said yes - 30 days", "0"], ["Said stop - 30 days", "0"], ["Segments", "0"], ["Live journeys", "0"]]} />
+          <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a]">
+            <div className="grid gap-px border-b border-[#15383d] bg-[#15383d] md:grid-cols-3">
+              {[
+                ["Agreed to Email", "0"],
+                ["Agreed to SMS", "0"],
+                ["Agreed to WhatsApp", "0"],
+              ].map(([label, value]) => (
+                <div key={label} className="bg-[#08252a] px-4 py-3">
+                  <p className="text-[9px] text-[#789096]">{label}</p>
+                  <p className="mt-1 text-[15px] font-semibold">{value}</p>
+                </div>
+              ))}
+            </div>
+            <p className="px-4 py-3 text-[9px] leading-4 text-[#789096]">
+              Only customers who agreed to a channel can be sent messages on it. The latest choice counts.
+            </p>
+          </section>
+          <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[11px] font-semibold text-[#f1d46a]">Record a choice</p>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              <div>
+                <label className="text-[10px]">Customer</label>
+                <div className="mt-2 flex h-[36px] items-center rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[10px]">
+                  <Search size={13} className="mr-2" />
+                  Name, phone, email or code
+                </div>
+              </div>
+              <label className="text-[10px]">
+                Channel
+                <select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3">
+                  <option>Email</option>
+                  <option>SMS</option>
+                  <option>WhatsApp</option>
+                </select>
+              </label>
+              <label className="text-[10px]">
+                Choice
+                <select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3">
+                  <option>Agreed</option>
+                  <option>Stopped</option>
+                </select>
+              </label>
+              <label className="text-[10px]">
+                How it was given
+                <select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3">
+                  <option>In the store</option>
+                  <option>On a website</option>
+                  <option>By phone</option>
+                </select>
+              </label>
+            </div>
+            <label className="mt-4 block text-[10px]">
+              Note
+              <textarea rows={3} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2" />
+            </label>
+            <button className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Save</button>
+          </section>
+          <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[11px] font-semibold text-[#f1d46a]">Unsubscribed (0)</p>
+            <p className="mt-3 text-[10px] text-[#789096]">Nobody has unsubscribed.</p>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }
@@ -958,50 +1497,166 @@ export function ProfilePage({ initialTab = "Profile" }: { initialTab?: string })
   return (
     <div className="px-[30px] pb-12 pt-[30px]">
       <MarketingHeader title="Brand" />
-      <Metrics items={[["Competitors", "0"], ["Playbook rules", "0"], ["Pictures and videos", "0"], ["Your keywords", "0"]]} />
-      <div className="mt-5 flex gap-5 border-b border-[#15383d]">
-        {["Profile","Guidelines","Research","Competitors"].map((item) => <button key={item} onClick={() => setTab(item)} className={`pb-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>{item}</button>)}
-      </div>
-      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
-        {tab === "Profile" ? (
-          <>
-            <p className="text-[11px] font-semibold text-[#f1d46a]">Brand profile</p>
-            <p className="mt-3 text-[10px] leading-4 text-[#789096]">What your marketing agents know about you. Fill it once; every plan, week of posts and article the AI drafts starts from these facts.</p>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
-              <Field label="Industry"/><Field label="Markets"/><Field label="What you sell"/><Field label="Verified facts"/>
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="space-y-5">
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <div className="flex items-start gap-3">
+              <span className="size-10 shrink-0 rounded-[7px] bg-[linear-gradient(135deg,#f21d50,#cc2028)]" />
+              <div>
+                <p className="text-[9px] font-semibold text-[#789096]">YOUR BRAND</p>
+                <p className="mt-1 text-[10px] font-semibold">Your brand profile</p>
+                <span className="mt-2 inline-block rounded-full bg-[#f7df9a] px-3 py-1 text-[9px] font-semibold text-[#503500]">0% filled in</span>
+              </div>
             </div>
-            <label className="mt-4 block text-[10px]">Claims you may make<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-            <label className="mt-4 block text-[10px]">What you replace<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-            <label className="mt-4 block text-[10px]">Ideal customer<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-            <label className="mt-4 block text-[10px]">Competitors<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-            <label className="mt-4 block text-[10px]">Tone of voice<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-            <button className="mt-5 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Save the profile</button>
-          </>
-        ) : tab === "Guidelines" ? (
-          <>
-            <p className="text-[11px] font-semibold text-[#f1d46a]">Logo and tagline</p>
-            <div className="mt-4 grid gap-3 md:grid-cols-2"><label className="text-[10px]">Main logo<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>No logo chosen</option></select></label><label className="text-[10px]">Logo for dark backgrounds<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>No logo chosen</option></select></label></div>
-            <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Colours</p>
-            <div className="mt-3 grid grid-cols-3 gap-3">{["Name","#1F6FEB","Where it is used"].map((item) => <div key={item} className="rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3 text-[10px]">{item}</div>)}</div>
-            <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Fonts</p>
-            <div className="mt-3 grid gap-3 md:grid-cols-3"><label className="text-[10px]">Font for headings<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Not chosen</option></select></label><label className="text-[10px]">Font for text<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Not chosen</option></select></label><label className="text-[10px]">Arabic font<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Not chosen</option></select></label></div>
-          </>
-        ) : tab === "Research" ? (
-          <>
-            <p className="text-[11px] font-semibold text-[#f1d46a]">Research my business</p>
-            <p className="mt-3 text-[10px] text-[#789096]">The AI research agent reads your website, competitors and market.</p>
-            <Field label="Your website"/><label className="mt-4 block text-[10px]">Your competitors<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-            <label className="mt-4 block text-[10px]">Anything the AI should know<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-          </>
-        ) : (
-          <>
-            <p className="text-[11px] font-semibold text-[#f1d46a]">Competitors</p>
-            <p className="mt-3 text-[10px] text-[#789096]">Follow your competitors&apos; Instagram accounts. Every week MISBA reads their public posts.</p>
-            <div className="mt-4 flex items-center gap-3"><Field label="Instagram username or profile link"/><button className="mt-[22px] h-[36px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Add</button></div>
-            <Panel title="What we recommend"><p className="text-[10px] text-[#789096]">Nothing read yet.</p></Panel>
-          </>
-        )}
-      </section>
+            <div className="mt-4 space-y-3 border-t border-[#15383d] pt-4">
+              <p className="flex justify-between text-[9px] text-[#789096]">Competitors <span className="text-[#dce5e6]">0</span></p>
+              <p className="flex justify-between text-[9px] text-[#789096]">Market research <span className="text-[#dce5e6]">Not done yet</span></p>
+            </div>
+            <button onClick={() => setTab("Profile")} className="mt-4 h-[34px] w-full rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold">Edit the profile</button>
+            <button onClick={() => setTab("Guidelines")} className="mt-3 h-[34px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] text-[10px] font-semibold">Guidelines</button>
+            <button onClick={() => setTab("Competitors")} className="mt-3 h-[34px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] text-[10px] font-semibold">Competitors</button>
+          </section>
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+            <div className="mt-3 flex items-center gap-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
+              <span className="size-4 shrink-0 rounded-full border-2 border-[#ff8a3d]" />
+              <div><p className="text-[10px] font-semibold">Switch on paid AI</p><p className="mt-1 text-[8px] text-[#ff8a3d]">Stops the whole team</p></div>
+            </div>
+          </section>
+        </aside>
+        <main className="min-w-0">
+          <Metrics items={[["Competitors", "0"], ["Playbook rules", "0"], ["Pictures and videos", "0"], ["Your keywords", "0"]]} />
+          <div className="mt-5 flex gap-5 border-b border-[#15383d]">
+            {["Profile","Guidelines","Research","Competitors"].map((item) => (
+              <button key={item} onClick={() => setTab(item)} className={`pb-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>{item}</button>
+            ))}
+          </div>
+          <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            {tab === "Profile" ? (
+              <>
+                <p className="text-[10px] leading-4 text-[#789096]">What your marketing agents know about you. Fill it once; every plan, week of posts and article the AI drafts starts from these facts, so it writes for your customer, in your tone, with only the claims you allow.</p>
+                <div className="mt-4 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[10px] font-semibold">0% of the profile is filled.</p>
+                  <p className="mt-1 text-[9px] text-[#ff8a3d]">Fill in at least what you sell and who your ideal customer is, before the agents draft anything.</p>
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Brand profile</p>
+                <p className="mt-3 text-[9px] text-[#789096]">Saves by itself as you type.</p>
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  <Field label="Industry" />
+                  <Field label="Markets" />
+                </div>
+                <p className="mt-1 text-[8px] text-[#789096]">For example: cloud ERP for retailers, tiles and flooring showroom.</p>
+                <p className="mt-1 text-[8px] text-[#789096]">Where you sell: cities, countries.</p>
+                <label className="mt-4 block text-[10px]">What you sell<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <p className="mt-1 text-[8px] text-[#789096]">Two or three sentences: what it is and the headline it cures.</p>
+                <label className="mt-4 block text-[10px]">Ideal customer<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <label className="mt-4 block text-[10px]">What you replace<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <label className="mt-4 block text-[10px]">Claims you may make<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <label className="mt-4 block text-[10px]">Competitors<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <label className="mt-4 block text-[10px]">Tone of voice<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <button className="mt-5 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Save the profile</button>
+              </>
+            ) : tab === "Guidelines" ? (
+              <>
+                <p className="text-[10px] leading-4 text-[#789096]">How your brand looks and sounds: your logos, colours, fonts, the way you write and the kind of pictures you use. Every marketing writer and the creative studio follows these, so everything MISBA makes looks and sounds like your brand.</p>
+                <div className="mt-4 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[10px] font-semibold">0% of your guidelines are filled in.</p>
+                  <p className="mt-1 text-[9px] text-[#ff8a3d]">Add your main logo and at least one colour so pictures can be made in your brand.</p>
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Logo and tagline</p>
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  <Field label="Tagline (English)" />
+                  <Field label="Tagline (Arabic)" />
+                  <label className="text-[10px]">Main logo<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>No logo chosen</option></select></label>
+                  <label className="text-[10px]">Logo for dark backgrounds<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>No logo chosen</option></select></label>
+                  <label className="text-[10px]">Small icon (square)<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>No logo chosen</option></select></label>
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Colours</p>
+                <p className="mt-2 text-[9px] text-[#789096]">Up to 8 colours: a name, the colour code and where it is used.</p>
+                <div className="mt-3 space-y-2">
+                  {Array.from({ length: 8 }).map((_, index) => (
+                    <div key={index} className="grid gap-2 md:grid-cols-[120px_120px_1fr]">
+                      <input placeholder="Name" className="h-[34px] rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[10px]" />
+                      <input placeholder="#1F6FEB" className="h-[34px] rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[10px]" />
+                      <input placeholder="Where it is used" className="h-[34px] rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[10px]" />
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Fonts</p>
+                <div className="mt-3 grid gap-3 md:grid-cols-3">
+                  {["Font for headings","Font for text","Arabic font"].map((label) => (
+                    <label key={label} className="text-[10px]">{label}<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Not chosen</option></select></label>
+                  ))}
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">How you write</p>
+                <label className="mt-3 block text-[10px]">How we write<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  <label className="text-[10px]">Emoji<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>One or two at most</option></select></label>
+                  <Field label="Our usual call to action" />
+                </div>
+                <label className="mt-4 block text-[10px]">Our hashtags<textarea rows={3} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <label className="mt-4 block text-[10px]">Posts we like<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Your name in videos</p>
+                <div className="mt-3 flex items-center gap-3">
+                  <input className="h-[36px] flex-1 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 text-[10px]" />
+                  <button className="h-[36px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">◖) Play</button>
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Pictures and logo use</p>
+                <label className="mt-3 block text-[10px]">Our kind of pictures<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <label className="mt-4 block text-[10px]">How our logo is used<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  <label className="text-[10px]">Always do<textarea rows={3} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                  <label className="text-[10px]">Never do<textarea rows={3} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                </div>
+                <button className="mt-5 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Save guidelines</button>
+              </>
+            ) : tab === "Research" ? (
+              <>
+                <p className="text-[10px] leading-4 text-[#789096]">Not sure what to write in your brand profile? Let the AI research it. It reads your website, your competitors and your market on the web, then proposes your profile, a table of your competitors and notes on your customers and gaps.</p>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Research my business</p>
+                <div className="mt-4 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[9px] text-[#ff8a3d]">AI is not part of your plan.</p>
+                  <Field label="Your website" />
+                  <p className="mt-1 text-[8px] text-[#789096]">Optional: when you name competitors.</p>
+                </div>
+                <label className="mt-4 block text-[10px]">Your competitors<textarea rows={5} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <p className="mt-1 text-[8px] text-[#789096]">Up to 5: one per line: a name or a website.</p>
+                <label className="mt-4 block text-[10px]">Anything the AI should know<textarea rows={5} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
+                <p className="mt-1 text-[8px] text-[#789096]">For example: we only sell to contractors in Dubai and Sharjah.</p>
+              </>
+            ) : (
+              <>
+                <p className="text-[10px] leading-4 text-[#789096]">Follow your competitors&apos; Instagram accounts. Every week MISBA reads their public posts (the caption, the format, likes and comments; never their pictures), ranks what works best for them, and the marketing agent learns from it before it writes your week. It never copies their words or pictures.</p>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Competitors you follow</p>
+                <div className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[9px] text-[#ff8a3d]">Not connected yet: connect your Facebook Page (with its Instagram business account linked) under Marketing &gt; Connections.</p>
+                  <p className="mt-3 text-[9px] text-[#789096]">No competitors yet.</p>
+                  <div className="mt-3 flex gap-2">
+                    <input placeholder="For example: rak_ceramics or https://www.instagram.com/rak_ceramics/" className="h-[36px] flex-1 rounded-[5px] border border-[#15383d] bg-[#08252a] px-3 text-[10px]" />
+                    <button className="h-[36px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Add</button>
+                  </div>
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">What works for them (last 90 days)</p>
+                <div className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[9px] text-[#789096]">Nothing read yet.</p>
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">What we recommend, from your competitors</p>
+                <div className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[9px] leading-4 text-[#789096]">The AI looks at your competitors&apos; best posts (their pictures too, looked at once and never kept), this week&apos;s research and the posts you like, then recommends your own creative, since campaigns, marketing agent and more.</p>
+                  <button className="mt-3 h-[34px] rounded-[5px] border border-[#15383d] px-4 text-[10px]">Recommend now</button>
+                </div>
+                <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Posts you like (any platform)</p>
+                <div className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[9px] text-[#789096]">Paste a post you admire, from LinkedIn, X, TikTok or anywhere, with its link if you like. The agent learns the style for it. It never copies the words.</p>
+                  <label className="mt-3 block text-[10px]">The post&apos;s text<textarea rows={4} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#08252a] px-3 py-2"/></label>
+                  <Field label="Link (optional)" />
+                  <button className="mt-3 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Keep this example</button>
+                </div>
+              </>
+            )}
+          </section>
+        </main>
+      </div>
     </div>
   );
 }
@@ -1011,68 +1666,356 @@ export function AccountsPage() {
   return (
     <div className="px-[30px] pb-12 pt-[30px]">
       <MarketingHeader title="Connections" />
-      <Metrics items={[["Accounts connected", "0"], ["Need signing in again", "0"], ["Posts sent - 7 days", "0"], ["Live campaigns", "0"]]} />
-      <div className="mt-5 flex gap-5 border-b border-[#15383d]">
-        {["Social and Google","Other integrations"].map((item) => <button key={item} onClick={() => setTab(item)} className={`pb-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>{item}</button>)}
-      </div>
-      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
-        <p className="text-[11px] font-semibold text-[#f1d46a]">Website figures and paid ads</p>
-        {["Google Search Console and Google Analytics","Google Ads","Meta ads (Facebook and Instagram)","Instagram","Facebook Pages","LinkedIn","X","TikTok","Snapchat","SMS","WhatsApp","Email"].map((name) => (
-          <div key={name} className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
-            <div className="flex items-center"><p className="text-[10px] font-semibold">{name}</p><span className="ml-auto text-[9px] text-[#789096]">Not connected</span></div>
-            <p className="mt-2 text-[9px] text-[#789096]">Before you connect: what you need</p>
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="space-y-5">
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <div className="flex items-start gap-3">
+              <span className="size-10 shrink-0 rounded-[7px] bg-[linear-gradient(135deg,#1ba1e5,#2565d9)]" />
+              <div>
+                <p className="text-[9px] font-semibold text-[#789096]">CONNECTIONS</p>
+                <p className="mt-1 text-[10px] font-semibold">Nothing connected yet</p>
+                <span className="mt-2 inline-block rounded-full bg-[#f7df9a] px-3 py-1 text-[9px] font-semibold text-[#503500]">Not connected</span>
+              </div>
+            </div>
+            <p className="mt-4 text-[9px] leading-4 text-[#789096]">
+              Connect one account to let MISBA read figures, post or run campaigns.
+            </p>
+            <button
+              type="button"
+              onClick={() => setTab("Social and Google")}
+              className={`mt-4 h-[34px] w-full rounded-[5px] text-[10px] font-semibold ${tab === "Social and Google" ? "bg-[#4bad4b]" : "border border-[#15383d] bg-[#061d21]"}`}
+            >
+              Social and Google
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("Other integrations")}
+              className={`mt-3 h-[34px] w-full rounded-[5px] text-[10px] font-semibold ${tab === "Other integrations" ? "bg-[#4bad4b]" : "border border-[#15383d] bg-[#061d21]"}`}
+            >
+              Other integrations
+            </button>
+          </section>
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+            <div className="mt-3 flex items-center gap-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
+              <span className="size-4 shrink-0 rounded-full border-2 border-[#ff8a3d]" />
+              <div>
+                <p className="text-[10px] font-semibold">Switch on paid AI</p>
+                <p className="mt-1 text-[8px] text-[#ff8a3d]">Stops the whole team</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+        <main className="min-w-0">
+          <Metrics items={[["Accounts connected", "0"], ["Need signing in again", "0"], ["Posts sent - 7 days", "0"], ["Live campaigns", "0"]]} />
+          <div className="mt-5 flex gap-5 border-b border-[#15383d]">
+            {["Social and Google","Other integrations"].map((item) => (
+              <button
+                key={item}
+                onClick={() => setTab(item)}
+                className={`pb-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}
+              >
+                {item}
+              </button>
+            ))}
           </div>
-        ))}
-      </section>
+          {tab === "Social and Google" ? (
+            <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+              <p className="text-[10px] leading-4 text-[#789096]">
+                Every account MISBA works with is connected here. Once each Google for your website figures,
+                your ad accounts, and your social media. Each platform shows what it can do and what you need
+                before you connect.
+              </p>
+              <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Website figures and paid ads</p>
+              <div className="mt-3 space-y-3">
+                <div className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[10px] font-semibold">Google: Search Console and Google Analytics</p>
+                  <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+                    Read-only. The web analytics agent reads your visitors, searches, clicks and Google position every day,
+                    and your Marketing Head plans with these real figures.
+                  </p>
+                  <details className="mt-3">
+                    <summary className="cursor-pointer text-[9px] font-semibold text-[#dce5e6]">Before you connect: what you need</summary>
+                    <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+                      A Google account that can read the website in Search Console and Analytics. MISBA never sees your password.
+                    </p>
+                  </details>
+                  <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Connect Google</button>
+                </div>
+                <div className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[10px] font-semibold">Google Ads</p>
+                  <p className="mt-2 text-[9px] text-[#789096]">Search campaigns created paused in your own Google Ads account.</p>
+                  <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Connect Google Ads</button>
+                </div>
+                <div className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                  <p className="text-[10px] font-semibold">Meta ads (Facebook and Instagram ads)</p>
+                  <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+                    Your own Meta ad account and your own money, with the same rules: created paused, inside your limits,
+                    started by a person.
+                  </p>
+                  <details className="mt-3">
+                    <summary className="cursor-pointer text-[9px] font-semibold text-[#dce5e6]">Before you connect: what you need</summary>
+                    <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+                      A Meta account with access to the ad account and Facebook Page. MISBA never sees your password.
+                    </p>
+                  </details>
+                  <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Connect Meta</button>
+                </div>
+              </div>
+              <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Social media</p>
+              <div className="mt-3 space-y-3">
+                {[
+                  ["Instagram", "Connect the business or creator account once. Instagram shows its own sign-in window."],
+                  ["Facebook Pages", "Connect once through Facebook&apos;s own window and choose your Pages."],
+                  ["LinkedIn", "Sign in through LinkedIn&apos;s own window with your LinkedIn account."],
+                  ["X", "Connect your X account once through X&apos;s own window."],
+                  ["TikTok", "Connect your TikTok account once through TikTok&apos;s own window."],
+                ].map(([name, description]) => (
+                  <div key={name} className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                    <p className="text-[10px] font-semibold">{name}</p>
+                    <p className="mt-2 text-[9px] leading-4 text-[#789096]">{description}</p>
+                    <details className="mt-3">
+                      <summary className="cursor-pointer text-[9px] font-semibold text-[#dce5e6]">Before you connect: what you need</summary>
+                      <p className="mt-2 text-[9px] leading-4 text-[#789096]">An account you manage and permission to post to it.</p>
+                    </details>
+                    <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Connect {name}</button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+              <p className="text-[10px] leading-4 text-[#789096]">
+                Connections that push your ads and campaigns out. Connections that bring leads in are in CRM &gt; Integrations.
+              </p>
+              <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Ad push (pushing ads out)</p>
+              <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+                MISBA prepares campaigns; nothing is spent until a person starts it, within the limits you set.
+              </p>
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                {[
+                  ["Google Ads", "Search campaigns created paused in your own Google Ads account."],
+                  ["Meta ads", "Facebook and Instagram ad campaigns in your own Meta ad account."],
+                ].map(([name, description]) => (
+                  <div key={name} className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                    <div className="flex items-center">
+                      <p className="text-[10px] font-semibold">{name}</p>
+                      <span className="ml-auto text-[9px] text-[#789096]">Not connected</span>
+                    </div>
+                    <p className="mt-2 text-[9px] leading-4 text-[#789096]">{description}</p>
+                    <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Open</button>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Posting to social media</p>
+              <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+                Your Instagram, Facebook, LinkedIn, X and TikTok accounts for posts.
+              </p>
+              <div className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                <div className="flex items-center">
+                  <p className="text-[10px] font-semibold">Social accounts</p>
+                  <span className="ml-auto text-[9px] text-[#789096]">Not connected</span>
+                </div>
+                <p className="mt-2 text-[9px] text-[#789096]">Pages and profiles MISBA posts to.</p>
+                <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[10px]">Open</button>
+              </div>
+              <p className="mt-5 text-[11px] font-semibold text-[#f1d46a]">Other platforms</p>
+              <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+                Platforms MISBA does not connect yet, and messages, which are set up under Settings.
+              </p>
+              <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {[
+                  ["Snapchat", "Coming later"],
+                  ["Google Business Profile", "Coming later"],
+                  ["Email", "In Settings"],
+                  ["SMS", "In Settings"],
+                  ["WhatsApp", "In Settings"],
+                ].map(([name, status]) => (
+                  <div key={name} className="rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+                    <div className="flex items-center">
+                      <p className="text-[10px] font-semibold">{name}</p>
+                      <span className="ml-auto text-[8px] text-[#789096]">{status}</span>
+                    </div>
+                    <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+                      {status === "Coming later" ? "Not offered yet. Snapchat lets only its chosen partners post." : "Message providers"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export function SEOLayout({
+  active,
+  children,
+}: {
+  active: string;
+  children: React.ReactNode;
+}) {
+  const tabs = [
+    ["Overview", "/marketing/seo"],
+    ["Keywords", "/marketing/seo/keywords"],
+    ["Website check", "/marketing/seo/website"],
+    ["Product descriptions", "/marketing/seo/products"],
+    ["Website leads", "/marketing/seo/leads"],
+  ];
+  return (
+    <div className="px-[30px] pb-12 pt-[30px]">
+      <MarketingHeader title="SEO" />
+      <div className="mt-5 grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="space-y-5">
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <div className="flex items-start gap-3">
+              <span className="size-10 shrink-0 rounded-[7px] bg-[linear-gradient(135deg,#7d43d9,#873bd3)]" />
+              <div>
+                <p className="text-[9px] font-semibold text-[#789096]">SEO</p>
+                <p className="mt-1 text-[10px] font-semibold">Your website is not checked yet</p>
+              </div>
+            </div>
+            <p className="mt-4 text-[9px] leading-4 text-[#789096]">
+              MISBA checks your website and tells you what to fix.
+            </p>
+            <div className="mt-4 border-t border-[#15383d] pt-4">
+              <p className="flex justify-between text-[9px] text-[#789096]">
+                Your keywords <span className="text-[#dce5e6]">0</span>
+              </p>
+            </div>
+            <Link href="/marketing/seo/website" className="mt-4 flex h-[34px] items-center justify-center rounded-[5px] bg-[#4bad4b] text-[10px] font-semibold">
+              Website check
+            </Link>
+            <Link href="/marketing/seo/keywords" className="mt-3 flex h-[34px] items-center justify-center rounded-[5px] border border-[#15383d] bg-[#061d21] text-[10px] font-semibold">
+              Your keywords
+            </Link>
+          </section>
+          <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+            <p className="text-[10px] font-semibold text-[#f1d46a]">Next steps</p>
+            <div className="mt-3 flex items-center gap-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
+              <span className="size-4 shrink-0 rounded-full border-2 border-[#ff8a3d]" />
+              <div>
+                <p className="text-[10px] font-semibold">Switch on paid AI</p>
+                <p className="mt-1 text-[8px] text-[#ff8a3d]">Stops the whole team</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+        <main className="min-w-0">
+          <Metrics items={[["Website check", "-"], ["Your keywords", "0"], ["Fixes waiting", "0"], ["Published", "0"]]} />
+          <div className="mt-5 flex flex-wrap gap-5 border-b border-[#15383d]">
+            {tabs.map(([label, href]) => (
+              <Link
+                key={label}
+                href={href}
+                className={`pb-3 text-[10px] ${active === label ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
 
 export function SEOPage() {
-  const [tab, setTab] = useState("Overview");
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="SEO" />
-      <Metrics items={[["Website check", "-"], ["Your keywords", "0"], ["Fixes waiting", "0"], ["Published", "0"]]} />
-      <div className="mt-5 flex gap-5 border-b border-[#15383d]">
-        {["Overview","Keywords","Website check","Product descriptions","Website leads"].map((item) => <button key={item} onClick={() => setTab(item)} className={`pb-3 text-[10px] ${tab === item ? "border-b-2 border-[#dce5e6]" : "text-[#789096]"}`}>{item}</button>)}
-      </div>
+    <SEOLayout active="Overview">
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <div className="flex items-center gap-3">
+          <p className="text-[10px] leading-4 text-[#789096]">
+            Connect Google (read only) to see your organic visits, clicks, positions and how each of your keywords does.
+            Until then the website check and AI answers still run.
+          </p>
+          <button className="ml-auto h-[34px] shrink-0 rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Connect Google</button>
+        </div>
+      </section>
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
         <p className="text-[11px] font-semibold text-[#f1d46a]">What to do next</p>
+        <p className="mt-2 text-[9px] leading-4 text-[#789096]">
+          The steps that move you to Google, worked out from your own figures, most important first.
+        </p>
         {[
-          ["1. Connect Google (read only)", "MISBA needs your Search Console and Google Analytics figures."],
-          ["2. Tell MISBA your keywords", "Add the searches your buyers type, one per line."],
-          ["3. Get your pages on Google", "Open Google Search Console and request indexing."],
-          ["4. Get found on other websites", "Create a Google Business Profile and list your business."],
-          ["5. Pages that answer your keywords", "The content agent writes articles from your keyword plan."],
-        ].map(([title, description]) => (
-          <div key={title} className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-3">
-            <p className="text-[10px] font-semibold">{title}</p>
-            <p className="mt-1 text-[9px] leading-4 text-[#789096]">{description}</p>
+          ["1. Connect Google (read only)", "MISBA needs your Search Console and Google Analytics figures to see how you rank and what to do next.", "Connect Google"],
+          ["2. Tell MISBA your keywords", "Your agents work towards the searches you choose: titles, articles, posts and fixes.", "Add keywords"],
+          ["3. Get your pages on Google", "Google can only show pages it has. Today it shows your website 0 time(s) in 28 days.", "Open Search Console"],
+          ["4. Get found on other websites", "Google trusts a website that other websites mention and link to.", "Google Business Profile"],
+          ["5. Pages that answer your keywords", "The content agent writes articles your Marketing Head plans from your keywords.", "Open articles"],
+        ].map(([title, description, action], index) => (
+          <div key={title} className="mt-3 rounded-[5px] border border-[#15383d] bg-[#061d21] p-3">
+            <div className="flex items-start">
+              <div>
+                <p className="text-[10px] font-semibold">{index + 1}. {title.replace(/^\d\. /, "")}</p>
+                <p className="mt-1 text-[9px] leading-4 text-[#789096]">{description}</p>
+              </div>
+              <span className="ml-auto text-[8px] text-[#789096]">Do this first</span>
+            </div>
+            <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[9px]">{action}</button>
           </div>
         ))}
       </section>
-    </div>
+      <p className="mt-5 text-[10px] font-semibold text-[#f1d46a]">Last 28 days, against the 28 before</p>
+      <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {["Visits from Google&apos;s organic results","Clicks from Google search","Times shown in Google search","Average Google position","Your keywords on page one","Website check score","Named in AI answers"].map((label) => (
+          <div key={label} className="rounded-[5px] border border-[#15383d] bg-[#08252a] px-3 py-3">
+            <p className="text-[9px] text-[#789096]">{label}</p>
+            <p className="mt-1 text-[15px] font-semibold">-</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 grid gap-3 md:grid-cols-2">
+        <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+          <p className="text-[10px] font-semibold text-[#f1d46a]">Your keywords</p>
+          <p className="mt-3 text-[9px] leading-4 text-[#789096]">You have not said which keywords matter for your business. Add them and every agent works towards them.</p>
+          <button className="mt-3 h-[30px] rounded-[5px] border border-[#15383d] px-3 text-[9px]">Add your keywords</button>
+        </section>
+        <section className="rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+          <p className="text-[10px] font-semibold text-[#f1d46a]">Searches close to page one</p>
+          <p className="mt-3 text-[9px] leading-4 text-[#789096]">Google already shows you for these. Just below the top ten. A better page or title can move them up.</p>
+        </section>
+      </div>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <div className="flex items-center">
+          <p className="text-[10px] font-semibold text-[#f1d46a]">Your SEO KPIs</p>
+          <button className="ml-auto text-[9px] text-[#789096]">Change KPIs</button>
+        </div>
+        <p className="mt-3 text-[9px] text-[#789096]">No SEO KPIs yet. Set the usual ones starting from today&apos;s figures.</p>
+        <button className="mt-3 h-[30px] rounded-[5px] bg-[#4bad4b] px-3 text-[9px] font-semibold">Set the usual SEO KPIs</button>
+      </section>
+    </SEOLayout>
   );
 }
 
 export function KeywordsPage() {
   return (
-    <div className="px-[30px] pb-12 pt-[30px]">
-      <MarketingHeader title="SEO" />
+    <SEOLayout active="Keywords">
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
         <p className="text-[11px] font-semibold text-[#f1d46a]">Add keywords</p>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           <label className="text-[10px]">Keywords<textarea rows={5} className="mt-2 w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3 py-2"/></label>
-          <label className="text-[10px]">Page that should rank (optional)<input className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"/></label>
+          <div>
+            <label className="block text-[10px]">Page that should rank (optional)<input className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"/></label>
+            <p className="mt-2 text-[8px] text-[#789096]">The address on your website, for example https://www.example.com/tiles/</p>
+            <label className="mt-4 block text-[10px]">How important<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Important</option><option>Normal</option></select></label>
+          </div>
         </div>
-        <label className="mt-4 block text-[10px]">How important<select className="mt-2 h-[36px] w-full rounded-[5px] border border-[#15383d] bg-[#061d21] px-3"><option>Important</option></select></label>
+        <p className="mt-2 text-[8px] text-[#789096]">One per line, as buyers would type them, for example: tile shop dubai</p>
         <button className="mt-4 h-[34px] rounded-[5px] bg-[#4bad4b] px-4 text-[10px] font-semibold">Add</button>
+        <p className="mt-2 text-[8px] text-[#789096]">Up to 50 keywords.</p>
       </section>
       <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
         <p className="text-[11px] font-semibold text-[#f1d46a]">Your keywords</p>
         <p className="mt-3 text-[10px] text-[#789096]">No keywords yet.</p>
       </section>
-    </div>
+      <section className="mt-5 rounded-[7px] border border-[#15383d] bg-[#08252a] p-4">
+        <p className="text-[11px] font-semibold text-[#f1d46a]">Suggested by your keyword planner</p>
+        <p className="mt-3 text-[10px] text-[#789096]">No suggestions yet.</p>
+      </section>
+    </SEOLayout>
   );
 }

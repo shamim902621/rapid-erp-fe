@@ -41,7 +41,7 @@ const mainNav: Array<{ label: string; icon: LucideIcon; href?: string }> = [
   { label: "Accounting", icon: Landmark, href: "/accounting" },
   { label: "CRM", icon: Users, href: "/crm" },
   { label: "Marketing", icon: Megaphone, href: "/marketing" },
-  { label: "HR and Payroll", icon: Users },
+  { label: "HR and Payroll", icon: Users, href: "/hr-and-payroll" },
   { label: "Fixed Assets", icon: CircleDollarSign },
   { label: "Document Mgmt...", icon: FileText },
   { label: "Legal", icon: ClipboardCheck },
@@ -62,6 +62,116 @@ const marketingNav = [
   { label: "Connections", href: "/marketing/accounts", icon: TransferIcon },
   { label: "SEO", href: "/marketing/seo", icon: TrendingIcon },
   { label: "Analytics", href: "/marketing/analytics", icon: Volume2 },
+];
+
+const hrGroups = [
+  {
+    label: "People",
+    items: [
+      ["Employees", "/hr-and-payroll/employees"],
+      ["Documents to renew", "/hr-and-payroll/documents-to-renew"],
+      ["Health insurance", "/hr-and-payroll/health-insurance"],
+      ["Transport", "/hr-and-payroll/transport"],
+    ],
+  },
+  {
+    label: "Time and leave",
+    items: [["Leave & attendance", "/hr-and-payroll/leave-attendance"]],
+  },
+  {
+    label: "Hiring and joining",
+    items: [
+      ["Job requisitions", "/hr-and-payroll/job-requisitions"],
+      ["Job postings", "/hr-and-payroll/job-postings"],
+      ["Career portal", "/hr-and-payroll/career-portal"],
+      ["Applications", "/hr-and-payroll/applications"],
+      ["Candidate pool", "/hr-and-payroll/candidate-pool"],
+      ["Offer letter approval", "/hr-and-payroll/offer-letter-approval"],
+      ["Onboardings", "/hr-and-payroll/onboardings"],
+    ],
+  },
+  {
+    label: "Performance",
+    items: [
+      ["Appraisal cycles", "/hr-and-payroll/appraisal-cycles"],
+      ["KPI updates", "/hr-and-payroll/kpi-updates"],
+      ["Objectives", "/hr-and-payroll/objectives"],
+    ],
+  },
+  {
+    label: "Pay and loans",
+    items: [
+      ["Payroll", "/hr-and-payroll/payroll"],
+      ["Salary profiles", "/hr-and-payroll/salary-profiles"],
+      ["Loans and advances", "/hr-and-payroll/loans-and-advances"],
+      ["Final settlements", "/hr-and-payroll/final-settlements"],
+    ],
+  },
+  {
+    label: "Leaving",
+    items: [["Leavers", "/hr-and-payroll/leavers"]],
+  },
+  {
+    label: "Government papers",
+    items: [["PRO processes", "/hr-and-payroll/pro-processes"]],
+  },
+  {
+    label: "Accommodation",
+    items: [
+      ["Overview", "/hr-and-payroll/accommodation"],
+      ["Properties", "/hr-and-payroll/accommodation-properties"],
+      ["Rooms and beds", "/hr-and-payroll/accommodation-rooms"],
+      ["Allocation board", "/hr-and-payroll/accommodation-allocation-board"],
+      ["Allocation requests", "/hr-and-payroll/accommodation-allocation-requests"],
+      ["Residents", "/hr-and-payroll/accommodation-residents"],
+      ["Movements", "/hr-and-payroll/accommodation-movements"],
+      ["Hotel bookings", "/hr-and-payroll/accommodation-hotel-bookings"],
+      ["Family housing", "/hr-and-payroll/accommodation-family-housing"],
+      ["Maintenance", "/hr-and-payroll/accommodation-maintenance"],
+      ["Vendors and SLA", "/hr-and-payroll/accommodation-vendors"],
+      ["Inspections", "/hr-and-payroll/accommodation-inspections"],
+      ["Inventory register", "/hr-and-payroll/accommodation-inventory"],
+      ["Visitors", "/hr-and-payroll/accommodation-visitors"],
+      ["Expenses", "/hr-and-payroll/accommodation-expenses"],
+      ["Documents", "/hr-and-payroll/accommodation-documents"],
+      ["Alerts", "/hr-and-payroll/accommodation-alerts"],
+      ["Reports", "/hr-and-payroll/accommodation-reports"],
+      ["Approval flows", "/hr-and-payroll/accommodation-approval-flows"],
+      ["Kinds of accommodation", "/hr-and-payroll/accommodation-kinds"],
+    ],
+  },
+  {
+    label: "Uniform",
+    items: [
+      ["Overview", "/hr-and-payroll/uniform"],
+      ["Uniform catalogue", "/hr-and-payroll/uniform-catalogue"],
+      ["Uniform stock", "/hr-and-payroll/uniform-stock"],
+      ["Measurements", "/hr-and-payroll/uniform-measurements"],
+      ["Policies", "/hr-and-payroll/uniform-policies"],
+      ["Entitlements", "/hr-and-payroll/uniform-entitlements"],
+      ["Issued uniforms", "/hr-and-payroll/uniform-issued"],
+      ["Returns", "/hr-and-payroll/uniform-returns"],
+      ["Requests", "/hr-and-payroll/uniform-requests"],
+      ["Replacements", "/hr-and-payroll/uniform-replacements"],
+      ["Replacement due", "/hr-and-payroll/uniform-replacement-due"],
+      ["Campaigns", "/hr-and-payroll/uniform-campaigns"],
+      ["Analytics", "/hr-and-payroll/uniform-analytics"],
+      ["Uniform settings", "/hr-and-payroll/uniform-settings"],
+    ],
+  },
+  {
+    label: "HR setup",
+    items: [
+      ["Organisation", "/hr-and-payroll/hr-setup-organisation"],
+      ["Employer registration", "/hr-and-payroll/hr-setup-employer-registration"],
+      ["Salary components", "/hr-and-payroll/hr-setup-salary-components"],
+      ["Recruitment settings", "/hr-and-payroll/hr-setup-recruitment"],
+      ["Onboarding setup", "/hr-and-payroll/hr-setup-onboarding"],
+      ["Performance settings", "/hr-and-payroll/hr-setup-performance"],
+      ["Leaving setup", "/hr-and-payroll/hr-setup-leaving"],
+      ["PRO checklists", "/hr-and-payroll/hr-setup-pro-checklists"],
+    ],
+  },
 ];
 
 const analyticsNav = [
@@ -305,6 +415,9 @@ function TargetIcon({ size = 13 }: { size?: number }) {
 
 function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
+  const [expandedHrGroups, setExpandedHrGroups] = useState<Set<string>>(
+    () => new Set(hrGroups.map((group) => group.label)),
+  );
   const analyticsActive = pathname.startsWith("/analytics");
   const productsActive = pathname.startsWith("/products");
   const inventoryActive = pathname.startsWith("/inventory");
@@ -315,6 +428,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const accountingActive = pathname.startsWith("/accounting");
   const crmActive = pathname.startsWith("/crm");
   const marketingActive = pathname.startsWith("/marketing");
+  const hrActive = pathname.startsWith("/hr-and-payroll");
 
   return (
     <>
@@ -372,7 +486,9 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                                         ? crmActive
                                         : item.href === "/marketing"
                                           ? marketingActive
-                                          : false;
+                                          : item.href === "/hr-and-payroll"
+                                            ? hrActive
+                                            : false;
             return (
               <div key={item.label}>
                 <Link
@@ -630,6 +746,77 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                             {subitem.label}
                           </span>
                         </Link>
+                      );
+                    })}
+                  </div>
+                )}
+                {item.label === "HR and Payroll" && hrActive && (
+                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                    <Link
+                      href="/hr-and-payroll"
+                      onClick={onClose}
+                      className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                        pathname === "/hr-and-payroll"
+                          ? "bg-[#1d3d43] text-white"
+                          : "text-white hover:bg-[#0d3035]"
+                      }`}
+                    >
+                      <LayoutDashboard size={12} />
+                      <span className="min-w-0 flex-1 truncate whitespace-nowrap">Overview</span>
+                    </Link>
+                    {hrGroups.map((group) => {
+                      const expanded = expandedHrGroups.has(group.label);
+                      return (
+                        <div key={group.label}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setExpandedHrGroups((current) => {
+                                const next = new Set(current);
+                                if (next.has(group.label)) next.delete(group.label);
+                                else next.add(group.label);
+                                return next;
+                              });
+                            }}
+                            className="mt-2 flex h-[29px] w-full items-center px-2 text-left text-[8px] font-semibold uppercase tracking-[0.08em] text-[#789096]"
+                          >
+                            <span>{group.label}</span>
+                            <span className="ml-auto">{group.items.length}</span>
+                            <ChevronDown
+                              size={12}
+                              className={`ml-1 transition-transform ${expanded ? "rotate-0" : "-rotate-90"}`}
+                            />
+                          </button>
+                          {expanded && group.items.map(([label, href]) => {
+                            const subActive =
+                              href === "/hr-and-payroll/leave-attendance"
+                                ? pathname.startsWith("/hr-and-payroll/leave") ||
+                                  pathname === "/hr-and-payroll/attendance" ||
+                                  pathname === "/hr-and-payroll/rota" ||
+                                  pathname === "/hr-and-payroll/overtime" ||
+                                  pathname === "/hr-and-payroll/holiday-calendar" ||
+                                  pathname === "/hr-and-payroll/shifts" ||
+                                  pathname === "/hr-and-payroll/attendance-rules"
+                                : href === "/hr-and-payroll/job-requisitions"
+                                  ? pathname === href || pathname === "/hr-and-payroll/new-job-requisition"
+                                  : pathname === href || pathname.startsWith(`${href}/`);
+                            return (
+                              <Link
+                                key={href}
+                                href={href}
+                                onClick={onClose}
+                                className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                                  subActive
+                                    ? "bg-[#1d3d43] text-white"
+                                    : "text-white hover:bg-[#0d3035]"
+                                }`}
+                              >
+                                <span className="size-3 shrink-0 rounded-[3px] border border-[#789096]/50" />
+                                <span className="min-w-0 flex-1 truncate whitespace-nowrap">{label}</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
                       );
                     })}
                   </div>
