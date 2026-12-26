@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import {
   Bell,
   Boxes,
@@ -19,6 +19,7 @@ import {
   Package,
   Search,
   Settings,
+  SlidersHorizontal,
   ShoppingCart,
   Sparkles,
   Store,
@@ -27,6 +28,7 @@ import {
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { settingsNavigationItems } from "./settings/settings-data";
 
 const mainNav: Array<{ label: string; icon: LucideIcon; href?: string }> = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
@@ -46,6 +48,7 @@ const mainNav: Array<{ label: string; icon: LucideIcon; href?: string }> = [
   { label: "Document Mgmt...", icon: FileText },
   { label: "Legal", icon: ClipboardCheck },
   { label: "Internal Audit", icon: ClipboardCheck },
+  { label: "Settings", icon: Settings, href: "/settings" },
 ];
 
 const marketingNav = [
@@ -429,6 +432,14 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const crmActive = pathname.startsWith("/crm");
   const marketingActive = pathname.startsWith("/marketing");
   const hrActive = pathname.startsWith("/hr-and-payroll");
+  const settingsActive = pathname.startsWith("/settings");
+  const settingsLinkRef = useRef<HTMLAnchorElement>(null);
+  const [settingsExpanded, setSettingsExpanded] = useState(settingsActive);
+  const settingsMenuOpen = settingsActive && settingsExpanded;
+
+  useEffect(() => {
+    if (settingsActive) settingsLinkRef.current?.scrollIntoView({ block: "start" });
+  }, [settingsActive]);
 
   return (
     <>
@@ -488,15 +499,27 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                                           ? marketingActive
                                           : item.href === "/hr-and-payroll"
                                             ? hrActive
-                                            : false;
+                                            : item.href === "/settings"
+                                              ? settingsActive
+                                              : false;
             return (
               <div key={item.label}>
                 <Link
                   href={item.href ?? "#"}
+                  ref={item.label === "Settings" ? settingsLinkRef : undefined}
                   onClick={(event) => {
-                    if (!item.href) event.preventDefault();
-                    else onClose();
+                    if (item.label === "Settings" && settingsActive) {
+                      event.preventDefault();
+                      setSettingsExpanded((expanded) => !expanded);
+                    } else if (!item.href) {
+                      event.preventDefault();
+                    } else {
+                      if (item.label === "Settings") setSettingsExpanded(true);
+                      onClose();
+                    }
                   }}
+                  aria-expanded={item.label === "Settings" ? settingsMenuOpen : undefined}
+                  aria-controls={item.label === "Settings" && settingsMenuOpen ? "settings-subnav" : undefined}
                   className={`erp-main-link mb-[3px] flex h-[40px] w-full items-center gap-3 rounded-[5px] px-[10px] text-left text-[12px] ${
                     active
                       ? "bg-[#235699] text-white"
@@ -511,10 +534,52 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     <Icon size={13} />
                   </span>
                   <span className="truncate">{item.label}</span>
-                  {item.label !== "Dashboard" && item.label !== "AI team" && (
-                    <ChevronDown size={13} className="ml-auto opacity-80" />
-                  )}
+                  {item.label !== "Dashboard" && item.label !== "AI team" &&
+                    (item.label === "Settings" && !settingsMenuOpen ? (
+                      <ChevronRight size={13} className="ml-auto opacity-80" />
+                    ) : (
+                      <ChevronDown size={13} className="ml-auto opacity-80" />
+                    ))}
                 </Link>
+                {item.label === "Settings" && settingsMenuOpen && (
+                  <div
+                    id="settings-subnav"
+                    className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]"
+                  >
+                    <Link
+                      href="/settings"
+                      onClick={onClose}
+                      className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                        pathname === "/settings"
+                          ? "bg-[#1d3d43] text-white"
+                          : "text-white hover:bg-[#0d3035]"
+                      }`}
+                    >
+                      <SlidersHorizontal size={12} />
+                      All settings
+                    </Link>
+                    {settingsNavigationItems.map((subitem) => {
+                      const SubIcon = subitem.icon;
+                      const subActive = pathname === `/settings/${subitem.slug}`;
+                      return (
+                        <Link
+                          key={subitem.slug}
+                          href={`/settings/${subitem.slug}`}
+                          onClick={onClose}
+                          aria-current={subActive ? "page" : undefined}
+                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                            subActive
+                              ? "bg-[#1d3d43] text-white"
+                              : "text-white hover:bg-[#0d3035]"
+                          }`}
+                        >
+                          <SubIcon size={12} />
+                          <span className="min-w-0 truncate">{subitem.title}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
                 {item.label === "Analytics" && analyticsActive && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {analyticsNav.map((subitem) => {
