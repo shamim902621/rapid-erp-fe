@@ -436,6 +436,24 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const settingsLinkRef = useRef<HTMLAnchorElement>(null);
   const [settingsExpanded, setSettingsExpanded] = useState(settingsActive);
   const settingsMenuOpen = settingsActive && settingsExpanded;
+  const [collapsedModules, setCollapsedModules] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const moduleActiveByLabel: Record<string, boolean> = {
+    Analytics: analyticsActive,
+    Products: productsActive,
+    Inventory: inventoryActive,
+    Purchasing: purchasingActive,
+    Sales: salesActive,
+    "Point of Sale": posActive,
+    "E-commerce": ecommerceActive,
+    Accounting: accountingActive,
+    CRM: crmActive,
+    Marketing: marketingActive,
+    "HR and Payroll": hrActive,
+  };
+  const moduleMenuOpen = (label: string) =>
+    Boolean(moduleActiveByLabel[label] && !collapsedModules.has(label));
 
   useEffect(() => {
     if (settingsActive) settingsLinkRef.current?.scrollIntoView({ block: "start" });
@@ -511,9 +529,25 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     if (item.label === "Settings" && settingsActive) {
                       event.preventDefault();
                       setSettingsExpanded((expanded) => !expanded);
+                    } else if (moduleActiveByLabel[item.label]) {
+                      event.preventDefault();
+                      setCollapsedModules((current) => {
+                        const next = new Set(current);
+                        if (next.has(item.label)) next.delete(item.label);
+                        else next.add(item.label);
+                        return next;
+                      });
                     } else if (!item.href) {
                       event.preventDefault();
                     } else {
+                      if (item.label in moduleActiveByLabel) {
+                        setCollapsedModules((current) => {
+                          if (!current.has(item.label)) return current;
+                          const next = new Set(current);
+                          next.delete(item.label);
+                          return next;
+                        });
+                      }
                       if (item.label === "Settings") setSettingsExpanded(true);
                       onClose();
                     }
@@ -535,7 +569,8 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                   </span>
                   <span className="truncate">{item.label}</span>
                   {item.label !== "Dashboard" && item.label !== "AI team" &&
-                    (item.label === "Settings" && !settingsMenuOpen ? (
+                    ((item.label === "Settings" && !settingsMenuOpen) ||
+                      (moduleActiveByLabel[item.label] && !moduleMenuOpen(item.label)) ? (
                       <ChevronRight size={13} className="ml-auto opacity-80" />
                     ) : (
                       <ChevronDown size={13} className="ml-auto opacity-80" />
@@ -580,7 +615,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Analytics" && analyticsActive && (
+                {item.label === "Analytics" && moduleMenuOpen("Analytics") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {analyticsNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -606,7 +641,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Products" && productsActive && (
+                {item.label === "Products" && moduleMenuOpen("Products") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {productsNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -632,7 +667,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Inventory" && inventoryActive && (
+                {item.label === "Inventory" && moduleMenuOpen("Inventory") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {inventoryNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -658,7 +693,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Purchasing" && purchasingActive && (
+                {item.label === "Purchasing" && moduleMenuOpen("Purchasing") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {purchasingNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -684,7 +719,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Sales" && salesActive && (
+                {item.label === "Sales" && moduleMenuOpen("Sales") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {salesNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -710,7 +745,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Point of Sale" && posActive && (
+                {item.label === "Point of Sale" && moduleMenuOpen("Point of Sale") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {pointOfSaleNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -733,7 +768,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "E-commerce" && ecommerceActive && (
+                {item.label === "E-commerce" && moduleMenuOpen("E-commerce") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {ecommerceNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -750,7 +785,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Accounting" && accountingActive && (
+                {item.label === "Accounting" && moduleMenuOpen("Accounting") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {accountingNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -767,7 +802,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "CRM" && crmActive && (
+                {item.label === "CRM" && moduleMenuOpen("CRM") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {crmNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -787,7 +822,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Marketing" && marketingActive && (
+                {item.label === "Marketing" && moduleMenuOpen("Marketing") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {marketingNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -815,7 +850,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "HR and Payroll" && hrActive && (
+                {item.label === "HR and Payroll" && moduleMenuOpen("HR and Payroll") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     <Link
                       href="/hr-and-payroll"
