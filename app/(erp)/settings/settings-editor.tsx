@@ -330,7 +330,7 @@ export function SettingsEditor({ groupTitle, item }: SettingsEditorProps) {
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#15383d] pt-4">
           <button
             type="submit"
-            className="inline-flex h-[34px] items-center gap-2 rounded-[5px] bg-[#4bad4b] px-4 text-[11px] font-semibold text-white transition hover:bg-[#55bd55]"
+            className="inline-flex h-[34px] items-center gap-2 rounded-[5px] bg-[#4bad4b] px-4 text-[11px] font-semibold text-white hover:bg-[#55bd55]"
           >
             <Save size={14} />
             Save changes

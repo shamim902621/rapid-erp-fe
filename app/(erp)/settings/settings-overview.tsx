@@ -64,7 +64,7 @@ export function SettingsOverview() {
                   <Link
                     href={`/settings/${item.slug}`}
                     key={item.slug}
-                    className="flex min-h-[74px] scroll-mt-5 items-start gap-[10px] rounded-[7px] border border-[#15383d] bg-[#08252a] px-3 py-[11px] transition-colors hover:border-[#285c63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#47a0af]"
+                    className="flex min-h-[74px] scroll-mt-5 items-start gap-[10px] rounded-[7px] border border-[#15383d] bg-[#08252a] px-3 py-[11px] hover:border-[#285c63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#47a0af]"
                   >
                     <span className="grid size-[30px] shrink-0 place-items-center rounded-[6px] bg-[#1d3d43] text-[#c1d0d2]">
                       <Icon size={15} strokeWidth={1.8} />

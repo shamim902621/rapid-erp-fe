@@ -34,7 +34,7 @@ export function CatalogHeader({
         type="button"
         onClick={onAdd}
         disabled={disabled}
-        className="inline-flex h-[34px] items-center gap-2 rounded-[5px] bg-[#4bad4b] px-3.5 text-[11px] font-semibold text-white transition hover:bg-[#55bd55] disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-[34px] items-center gap-2 rounded-[5px] bg-[#4bad4b] px-3.5 text-[11px] font-semibold text-white hover:bg-[#55bd55] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Plus size={14} />
         {addLabel}

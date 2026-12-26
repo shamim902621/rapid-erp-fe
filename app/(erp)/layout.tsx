@@ -5,18 +5,27 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import {
   Bell,
+  Award,
   Boxes,
+  BookOpen,
   ChevronDown,
   ChevronRight,
   CircleDollarSign,
   ClipboardCheck,
+  ClipboardList,
   FileText,
   Grid2X2,
+  Gauge,
+  Gavel,
   Landmark,
   LayoutDashboard,
   Megaphone,
   Menu,
+  MessageCircle,
+  GraduationCap,
   Package,
+  PenLine,
+  ReceiptText,
   Search,
   Settings,
   SlidersHorizontal,
@@ -44,10 +53,14 @@ const mainNav: Array<{ label: string; icon: LucideIcon; href?: string }> = [
   { label: "CRM", icon: Users, href: "/crm" },
   { label: "Marketing", icon: Megaphone, href: "/marketing" },
   { label: "HR and Payroll", icon: Users, href: "/hr-and-payroll" },
-  { label: "Fixed Assets", icon: CircleDollarSign },
-  { label: "Document Mgmt...", icon: FileText },
-  { label: "Legal", icon: ClipboardCheck },
-  { label: "Internal Audit", icon: ClipboardCheck },
+  { label: "Fixed Assets", icon: CircleDollarSign, href: "/assets" },
+  { label: "Document Management", icon: FileText, href: "/documents" },
+  { label: "Legal", icon: Gavel, href: "/legal" },
+  { label: "Internal Audit", icon: ClipboardCheck, href: "/compliance" },
+  { label: "E-learning", icon: GraduationCap, href: "/learning" },
+  { label: "Fleet Management", icon: Store, href: "/fleet" },
+  { label: "Expense Management", icon: ReceiptText, href: "/expenses" },
+  { label: "Website chat", icon: MessageCircle, href: "/website-chat" },
   { label: "Settings", icon: Settings, href: "/settings" },
 ];
 
@@ -321,6 +334,80 @@ const crmNav = [
   { label: "Analytics", href: "/crm/analytics", icon: Volume2 },
 ];
 
+const websiteChatNav = [
+  { label: "Conversations", href: "/website-chat", icon: ClipboardCheck },
+  { label: "Bots", href: "/website-chat/bots", icon: Sparkles },
+  { label: "Assignment rules", href: "/website-chat/rules", icon: AdjustIcon },
+  { label: "Shortcuts", href: "/website-chat/shortcuts", icon: Grid2X2 },
+  { label: "Analytics", href: "/website-chat/analytics", icon: Volume2 },
+];
+
+const fleetNav = [
+  { label: "Dashboard", href: "/fleet", icon: LayoutDashboard },
+  { label: "Waiting for me", href: "/fleet/approvals", icon: ClipboardCheck },
+  { label: "Schedule", href: "/fleet/schedule", icon: CalendarIcon },
+  { label: "Trip requests", href: "/fleet/trip-requests", icon: TransferIcon },
+  { label: "Daily roster", href: "/fleet/roster", icon: HistoryIcon },
+  { label: "Routes", href: "/fleet/routes", icon: MapIcon },
+  { label: "Vehicles", href: "/fleet/vehicles", icon: Store },
+  { label: "Drivers", href: "/fleet/drivers", icon: Users },
+  { label: "Vendors", href: "/fleet/vendors", icon: Landmark },
+  { label: "Contracts", href: "/fleet/contracts", icon: FileText },
+  { label: "Expenses", href: "/fleet/expenses", icon: ReceiptText },
+];
+
+const learningNav = [
+  { label: "Dashboard", href: "/learning", icon: LayoutDashboard },
+  { label: "My learning", href: "/learning/my", icon: Award },
+  { label: "Course catalogue", href: "/learning/catalogue", icon: BookOpen },
+  { label: "Certificates", href: "/learning/certificates", icon: ClipboardCheck },
+  { label: "Learning Score", href: "/learning/score", icon: Gauge },
+  { label: "Team learning", href: "/learning/team", icon: Users },
+  { label: "Courses", href: "/learning/courses", icon: BookOpen },
+  { label: "Categories", href: "/learning/categories", icon: Grid2X2 },
+  { label: "Assign courses", href: "/learning/assign", icon: ClipboardList },
+  { label: "Assignments", href: "/learning/assignments", icon: ClipboardCheck },
+  { label: "Certificate templates", href: "/learning/templates", icon: FileText },
+  { label: "Compliance training", href: "/learning/compliance", icon: SlidersHorizontal },
+  { label: "Settings", href: "/learning/settings", icon: Settings },
+];
+
+const auditNav = [
+  { label: "Audits", href: "/compliance", icon: ClipboardCheck },
+  { label: "Findings", href: "/compliance/findings", icon: AlertIcon },
+  { label: "My actions", href: "/compliance/actions", icon: ClipboardCheck },
+  { label: "Controls", href: "/compliance/controls", icon: AdjustIcon },
+  { label: "Analytics", href: "/compliance/analytics", icon: Volume2 },
+];
+
+const assetsNav = [
+  { label: "Asset register", href: "/assets", icon: Store },
+  { label: "Depreciation", href: "/assets/depreciation", icon: TrendingIcon },
+  { label: "Asset classes", href: "/assets/classes", icon: Grid2X2 },
+  { label: "Analytics", href: "/assets/analytics", icon: Volume2 },
+];
+
+const documentsNav = [
+  { label: "Overview", href: "/documents", icon: LayoutDashboard },
+  { label: "Documents", href: "/documents/list", icon: FileText },
+  { label: "Approval Flows", href: "/documents/flows", icon: AdjustIcon },
+  { label: "My signature", href: "/documents/signature", icon: PenLine },
+];
+
+const legalNav = [
+  { label: "Upcoming", href: "/legal", icon: LayoutDashboard },
+  { label: "Contracts", href: "/legal/contracts", icon: FileText },
+  { label: "Licences and permits", href: "/legal/licenses", icon: ClipboardCheck },
+  { label: "Disputes and cases", href: "/legal/cases", icon: Gavel },
+  { label: "Analytics", href: "/legal/analytics", icon: Volume2 },
+];
+
+const expensesNav = [
+  { label: "Expenses", href: "/expenses", icon: ReceiptText },
+  { label: "Petty cash", href: "/expenses/petty-cash", icon: CircleDollarSign },
+  { label: "Analytics", href: "/expenses/analytics", icon: Volume2 },
+];
+
 function TrendingIcon({ size = 13 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -431,6 +518,14 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const accountingActive = pathname.startsWith("/accounting");
   const crmActive = pathname.startsWith("/crm");
   const marketingActive = pathname.startsWith("/marketing");
+  const websiteChatActive = pathname.startsWith("/website-chat");
+  const expensesActive = pathname.startsWith("/expenses");
+  const fleetActive = pathname.startsWith("/fleet");
+  const learningActive = pathname.startsWith("/learning");
+  const complianceActive = pathname.startsWith("/compliance");
+  const legalActive = pathname.startsWith("/legal");
+  const assetsActive = pathname.startsWith("/assets");
+  const documentsActive = pathname.startsWith("/documents");
   const hrActive = pathname.startsWith("/hr-and-payroll");
   const settingsActive = pathname.startsWith("/settings");
   const settingsLinkRef = useRef<HTMLAnchorElement>(null);
@@ -469,7 +564,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[240px] flex-col bg-[linear-gradient(180deg,#0b2e55,#061b33)] transition-transform lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[240px] flex-col bg-[linear-gradient(180deg,#0b2e55,#061b33)] lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -515,11 +610,27 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                                         ? crmActive
                                         : item.href === "/marketing"
                                           ? marketingActive
-                                          : item.href === "/hr-and-payroll"
-                                            ? hrActive
-                                            : item.href === "/settings"
-                                              ? settingsActive
-                                              : false;
+                                          : item.href === "/website-chat"
+                                            ? websiteChatActive
+                                            : item.href === "/expenses"
+                                              ? expensesActive
+                                                : item.href === "/fleet"
+                                                  ? fleetActive
+                                                  : item.href === "/learning"
+                                                    ? learningActive
+                                                    : item.href === "/compliance"
+                                                      ? complianceActive
+                                                      : item.href === "/legal"
+                                                        ? legalActive
+                                                        : item.href === "/assets"
+                                                          ? assetsActive
+                                                          : item.href === "/documents"
+                                                            ? documentsActive
+                                                            : item.href === "/hr-and-payroll"
+                                                              ? hrActive
+                                                              : item.href === "/settings"
+                                                                ? settingsActive
+                                                                : false;
             return (
               <div key={item.label}>
                 <Link
@@ -884,7 +995,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                             <span className="ml-auto">{group.items.length}</span>
                             <ChevronDown
                               size={12}
-                              className={`ml-1 transition-transform ${expanded ? "rotate-0" : "-rotate-90"}`}
+                              className={`ml-1 ${expanded ? "rotate-0" : "-rotate-90"}`}
                             />
                           </button>
                           {expanded && group.items.map(([label, href]) => {
@@ -937,6 +1048,8 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 function Topbar({ onMenu }: { onMenu: () => void }) {
+  const [openMenu, setOpenMenu] = useState<"profile" | "workspace" | "ask" | null>(null);
+  const [askOpen, setAskOpen] = useState(false);
   return (
     <header className="fixed left-0 right-0 top-0 z-30 flex h-[48px] items-center border-b border-[#15363b] bg-[#09262b] px-3 lg:left-[240px]">
       <button onClick={onMenu} aria-label="Open menu" className="mr-3 lg:hidden">
@@ -949,25 +1062,68 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
           CTRL K
         </span>
       </div>
-      <div className="ml-auto flex items-center gap-4 text-[#9db1b5]">
-        <Settings size={16} />
-        <Sparkles size={16} />
-        <Volume2 size={16} />
-        <Bell size={16} />
+      <div className="relative ml-auto flex items-center gap-4 text-[#9db1b5]">
+        <Link href="/settings" aria-label="Settings" className="grid size-7 place-items-center">
+          <Settings size={16} />
+        </Link>
+        <button type="button" aria-label="Ask MISBA" onClick={() => setAskOpen((open) => !open)} className="grid size-7 place-items-center">
+          <Sparkles size={16} />
+        </button>
+        <Link href="/notifications" aria-label="Notifications" className="relative grid size-7 place-items-center">
+          <Bell size={16} />
+          <span className="absolute right-0 top-0 size-2 rounded-full bg-[#ff4c3d]" />
+        </Link>
         <button className="grid size-[30px] place-items-center rounded-[7px] bg-[#ff4c3d]">
           <Store size={16} />
         </button>
-        <button className="flex h-[30px] items-center gap-2 rounded-[6px] bg-[#114552] px-2 text-[11px]">
+        <button type="button" onClick={() => setOpenMenu(openMenu === "workspace" ? null : "workspace")} className="flex h-[30px] items-center gap-2 rounded-[6px] bg-[#114552] px-2 text-[11px]">
           Retail <span className="rounded bg-[#ffa300] px-1 text-[9px] font-semibold">TRIAL</span>
           <ChevronDown size={12} />
         </button>
-        <button className="flex items-center gap-2">
+        <button type="button" onClick={() => setOpenMenu(openMenu === "profile" ? null : "profile")} className="flex items-center gap-2">
           <span className="grid size-[28px] place-items-center rounded-full bg-[#7259dd] text-[11px] font-semibold">
             S
           </span>
           <span className="hidden text-[12px] text-[#dae4e6] xl:inline">Shankar</span>
           <ChevronDown size={12} />
         </button>
+
+        {openMenu === "profile" && (
+          <div className="absolute right-0 top-[38px] z-[80] w-[210px] rounded-[7px] border border-[#1d3d43] bg-[#08252a] py-1 shadow-2xl">
+            {["My learning","My transport","My profile","My clearances","My KPIs","My performance","My joining tasks","My interviews","My leave & attendance","Change password"].map((item) => (
+              <button key={item} type="button" className="flex h-[31px] w-full items-center px-3 text-left text-[10px] text-[#dce5e6] hover:bg-[#0d3035]">{item}</button>
+            ))}
+            <div className="my-1 border-t border-[#15383d]" />
+            <button type="button" className="flex h-[31px] w-full items-center px-3 text-left text-[10px] text-[#ffaaa2] hover:bg-[#0d3035]">Sign out</button>
+          </div>
+        )}
+        {openMenu === "workspace" && (
+          <div className="absolute right-[44px] top-[38px] z-[80] w-[220px] rounded-[7px] border border-[#1d3d43] bg-[#08252a] p-2 shadow-2xl">
+            <p className="text-[9px] text-[#789096]">Workspace</p>
+            <button type="button" className="mt-2 flex h-[32px] w-full items-center rounded-[4px] bg-[#1d3d43] px-2 text-[10px]">Retail · Trial</button>
+          </div>
+        )}
+        {askOpen && (
+          <div className="fixed bottom-4 right-4 z-[90] flex h-[510px] w-[330px] flex-col rounded-[8px] border border-[#1d3d43] bg-[#08252a] shadow-2xl max-sm:bottom-0 max-sm:right-0 max-sm:h-[70vh] max-sm:w-full">
+            <header className="flex h-[48px] shrink-0 items-center border-b border-[#15383d] px-3">
+              <span className="grid size-7 place-items-center rounded-full bg-[#7259dd] text-white"><Sparkles size={14} /></span>
+              <div className="ml-2"><p className="text-[10px] font-semibold text-white">Ask MISBA</p></div>
+              <button type="button" onClick={() => setAskOpen(false)} aria-label="Close assistant" className="ml-auto text-[16px]">×</button>
+            </header>
+            <div className="flex-1 overflow-y-auto p-3 text-[9px]">
+              <p className="text-[#789096]">Ask MISBA questions about sales, stock, customers, money, your tasks or how to do something in MISBA.</p>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                {["What is a waiting for me?","What is the last sale?","Sales this month","Yesterday's sales","Download today's PDF","Best sellers this month","What went wrong this month?","Who owes us money?"].map((item) => (
+                  <button key={item} type="button" className="min-h-[42px] rounded-[5px] border border-[#1d3d43] px-2 text-left text-[8px]">{item}</button>
+                ))}
+              </div>
+            </div>
+            <div className="flex gap-2 border-t border-[#15383d] p-3">
+              <input placeholder="Ask anything..." className="h-[34px] min-w-0 flex-1 rounded-[5px] border border-[#1d3d43] bg-[#061d21] px-3 text-[9px] text-white" />
+              <button type="button" className="grid size-[34px] place-items-center rounded-[5px] bg-[#4bad4b]">↑</button>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );
