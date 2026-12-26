@@ -531,6 +531,24 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const settingsLinkRef = useRef<HTMLAnchorElement>(null);
   const [settingsExpanded, setSettingsExpanded] = useState(settingsActive);
   const settingsMenuOpen = settingsActive && settingsExpanded;
+  const [collapsedModules, setCollapsedModules] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const moduleActiveByLabel: Record<string, boolean> = {
+    Analytics: analyticsActive,
+    Products: productsActive,
+    Inventory: inventoryActive,
+    Purchasing: purchasingActive,
+    Sales: salesActive,
+    "Point of Sale": posActive,
+    "E-commerce": ecommerceActive,
+    Accounting: accountingActive,
+    CRM: crmActive,
+    Marketing: marketingActive,
+    "HR and Payroll": hrActive,
+  };
+  const moduleMenuOpen = (label: string) =>
+    Boolean(moduleActiveByLabel[label] && !collapsedModules.has(label));
 
   useEffect(() => {
     if (settingsActive) settingsLinkRef.current?.scrollIntoView({ block: "start" });
@@ -622,9 +640,25 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     if (item.label === "Settings" && settingsActive) {
                       event.preventDefault();
                       setSettingsExpanded((expanded) => !expanded);
+                    } else if (moduleActiveByLabel[item.label]) {
+                      event.preventDefault();
+                      setCollapsedModules((current) => {
+                        const next = new Set(current);
+                        if (next.has(item.label)) next.delete(item.label);
+                        else next.add(item.label);
+                        return next;
+                      });
                     } else if (!item.href) {
                       event.preventDefault();
                     } else {
+                      if (item.label in moduleActiveByLabel) {
+                        setCollapsedModules((current) => {
+                          if (!current.has(item.label)) return current;
+                          const next = new Set(current);
+                          next.delete(item.label);
+                          return next;
+                        });
+                      }
                       if (item.label === "Settings") setSettingsExpanded(true);
                       onClose();
                     }
@@ -646,7 +680,8 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                   </span>
                   <span className="truncate">{item.label}</span>
                   {item.label !== "Dashboard" && item.label !== "AI team" &&
-                    (item.label === "Settings" && !settingsMenuOpen ? (
+                    ((item.label === "Settings" && !settingsMenuOpen) ||
+                      (moduleActiveByLabel[item.label] && !moduleMenuOpen(item.label)) ? (
                       <ChevronRight size={13} className="ml-auto opacity-80" />
                     ) : (
                       <ChevronDown size={13} className="ml-auto opacity-80" />
@@ -691,7 +726,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Analytics" && analyticsActive && (
+                {item.label === "Analytics" && moduleMenuOpen("Analytics") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {analyticsNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -717,7 +752,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Products" && productsActive && (
+                {item.label === "Products" && moduleMenuOpen("Products") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {productsNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -743,7 +778,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Inventory" && inventoryActive && (
+                {item.label === "Inventory" && moduleMenuOpen("Inventory") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {inventoryNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -769,7 +804,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Purchasing" && purchasingActive && (
+                {item.label === "Purchasing" && moduleMenuOpen("Purchasing") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {purchasingNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -795,7 +830,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Sales" && salesActive && (
+                {item.label === "Sales" && moduleMenuOpen("Sales") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {salesNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -821,7 +856,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Point of Sale" && posActive && (
+                {item.label === "Point of Sale" && moduleMenuOpen("Point of Sale") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {pointOfSaleNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -844,7 +879,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "E-commerce" && ecommerceActive && (
+                {item.label === "E-commerce" && moduleMenuOpen("E-commerce") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {ecommerceNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -861,7 +896,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Accounting" && accountingActive && (
+                {item.label === "Accounting" && moduleMenuOpen("Accounting") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {accountingNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -878,7 +913,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "CRM" && crmActive && (
+                {item.label === "CRM" && moduleMenuOpen("CRM") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {crmNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -898,7 +933,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Marketing" && marketingActive && (
+                {item.label === "Marketing" && moduleMenuOpen("Marketing") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     {marketingNav.map((subitem) => {
                       const SubIcon = subitem.icon;
@@ -926,219 +961,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
-                {item.label === "Legal" && legalActive && (
-                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
-                    {legalNav.map((subitem) => {
-                      const SubIcon = subitem.icon;
-                      const subActive =
-                        subitem.href === "/legal"
-                          ? pathname === "/legal"
-                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
-                      return (
-                        <Link
-                          key={subitem.href}
-                          href={subitem.href}
-                          onClick={onClose}
-                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
-                            subActive ? "bg-[#1d3d43] text-white" : "text-white hover:bg-[#0d3035]"
-                          }`}
-                        >
-                          <SubIcon size={12} />
-                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">{subitem.label}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-                {item.label === "Internal Audit" && complianceActive && (
-                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
-                    {auditNav.map((subitem) => {
-                      const SubIcon = subitem.icon;
-                      const subActive =
-                        subitem.href === "/compliance"
-                          ? pathname === "/compliance" || pathname.startsWith("/compliance/audits")
-                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
-                      return (
-                        <Link
-                          key={subitem.href}
-                          href={subitem.href}
-                          onClick={onClose}
-                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
-                            subActive ? "bg-[#1d3d43] text-white" : "text-white hover:bg-[#0d3035]"
-                          }`}
-                        >
-                          <SubIcon size={12} />
-                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">{subitem.label}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-                {item.label === "E-learning" && learningActive && (
-                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
-                    {learningNav.map((subitem) => {
-                      const SubIcon = subitem.icon;
-                      const subActive =
-                        subitem.href === "/learning"
-                          ? pathname === "/learning"
-                          : pathname === subitem.href ||
-                            pathname.startsWith(`${subitem.href}/`);
-                      return (
-                        <Link
-                          key={subitem.href}
-                          href={subitem.href}
-                          onClick={onClose}
-                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
-                            subActive
-                              ? "bg-[#1d3d43] text-white"
-                              : "text-white hover:bg-[#0d3035]"
-                          }`}
-                        >
-                          <SubIcon size={12} />
-                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">
-                            {subitem.label}
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-                {item.label === "Fleet Management" && fleetActive && (
-                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
-                    {fleetNav.map((subitem) => {
-                      const SubIcon = subitem.icon;
-                      const subActive =
-                        subitem.href === "/fleet"
-                          ? pathname === "/fleet"
-                          : pathname === subitem.href ||
-                            pathname.startsWith(`${subitem.href}/`);
-                      return (
-                        <Link
-                          key={subitem.href}
-                          href={subitem.href}
-                          onClick={onClose}
-                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
-                            subActive
-                              ? "bg-[#1d3d43] text-white"
-                              : "text-white hover:bg-[#0d3035]"
-                          }`}
-                        >
-                          <SubIcon size={12} />
-                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">
-                            {subitem.label}
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-                {item.label === "Expense Management" && expensesActive && (
-                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
-                    {expensesNav.map((subitem) => {
-                      const SubIcon = subitem.icon;
-                      const subActive =
-                        subitem.href === "/expenses"
-                          ? pathname === "/expenses" || pathname === "/expenses/new"
-                          : pathname === subitem.href ||
-                            pathname.startsWith(`${subitem.href}/`);
-                      return (
-                        <Link
-                          key={subitem.href}
-                          href={subitem.href}
-                          onClick={onClose}
-                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
-                            subActive
-                              ? "bg-[#1d3d43] text-white"
-                              : "text-white hover:bg-[#0d3035]"
-                          }`}
-                        >
-                          <SubIcon size={12} />
-                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">
-                            {subitem.label}
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-                {item.label === "Website chat" && websiteChatActive && (
-                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
-                    {websiteChatNav.map((subitem) => {
-                      const SubIcon = subitem.icon;
-                      const subActive =
-                        subitem.href === "/website-chat"
-                          ? pathname === "/website-chat"
-                          : pathname === subitem.href ||
-                            pathname.startsWith(`${subitem.href}/`);
-                      return (
-                        <Link
-                          key={subitem.href}
-                          href={subitem.href}
-                          onClick={onClose}
-                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
-                            subActive
-                              ? "bg-[#1d3d43] text-white"
-                              : "text-white hover:bg-[#0d3035]"
-                          }`}
-                        >
-                          <SubIcon size={12} />
-                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">
-                            {subitem.label}
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-                {item.label === "Document Management" && documentsActive && (
-                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
-                    {documentsNav.map((subitem) => {
-                      const SubIcon = subitem.icon;
-                      const subActive =
-                        subitem.href === "/documents"
-                          ? pathname === "/documents"
-                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
-                      return (
-                        <Link
-                          key={subitem.href}
-                          href={subitem.href}
-                          onClick={onClose}
-                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
-                            subActive ? "bg-[#1d3d43] text-white" : "text-white hover:bg-[#0d3035]"
-                          }`}
-                        >
-                          <SubIcon size={12} />
-                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">{subitem.label}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-                {item.label === "Fixed Assets" && assetsActive && (
-                  <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
-                    {assetsNav.map((subitem) => {
-                      const SubIcon = subitem.icon;
-                      const subActive =
-                        subitem.href === "/assets"
-                          ? pathname === "/assets"
-                          : pathname === subitem.href || pathname.startsWith(`${subitem.href}/`);
-                      return (
-                        <Link
-                          key={subitem.href}
-                          href={subitem.href}
-                          onClick={onClose}
-                          className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
-                            subActive ? "bg-[#1d3d43] text-white" : "text-white hover:bg-[#0d3035]"
-                          }`}
-                        >
-                          <SubIcon size={12} />
-                          <span className="min-w-0 flex-1 truncate whitespace-nowrap">{subitem.label}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-                {item.label === "HR and Payroll" && hrActive && (
+                {item.label === "HR and Payroll" && moduleMenuOpen("HR and Payroll") && (
                   <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
                     <Link
                       href="/hr-and-payroll"
