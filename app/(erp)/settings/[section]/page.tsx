@@ -49,8 +49,8 @@ export default function SettingDetailPage({
     <Suspense
       fallback={
         <div className="mx-auto max-w-[1710px] px-[24px] pt-[24px]">
-          <div className="h-6 w-40 animate-pulse rounded bg-[#15383d]" />
-          <div className="mt-3 h-4 w-72 animate-pulse rounded bg-[#15383d]" />
+          <div className="h-6 w-40 rounded bg-[#15383d]" />
+          <div className="mt-3 h-4 w-72 rounded bg-[#15383d]" />
         </div>
       }
     >

@@ -783,7 +783,7 @@ export function UsersSettings() {
                 )}
               </div>
 
-              <footer className="sticky bottom-0 flex shrink-0 gap-2 border-t border-[#15383d] bg-[#08252a]/95 px-4 py-3 backdrop-blur">
+              <footer className="sticky bottom-0 flex shrink-0 gap-2 border-t border-[#15383d] bg-[#08252a] px-4 py-3">
                 <button
                   type="submit"
                   disabled={
