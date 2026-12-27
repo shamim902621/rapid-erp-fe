@@ -546,6 +546,14 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
     CRM: crmActive,
     Marketing: marketingActive,
     "HR and Payroll": hrActive,
+    "Website chat": websiteChatActive,
+    "Expense Management": expensesActive,
+    "Fleet Management": fleetActive,
+    "E-learning": learningActive,
+    "Internal Audit": complianceActive,
+    Legal: legalActive,
+    "Fixed Assets": assetsActive,
+    "Document Management": documentsActive,
   };
   const moduleMenuOpen = (label: string) =>
     Boolean(moduleActiveByLabel[label] && !collapsedModules.has(label));
@@ -1032,6 +1040,61 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                     })}
                   </div>
                 )}
+                {[
+                  "Website chat",
+                  "Fleet Management",
+                  "E-learning",
+                  "Internal Audit",
+                  "Fixed Assets",
+                  "Document Management",
+                  "Legal",
+                  "Expense Management",
+                ].includes(item.label) &&
+                  moduleMenuOpen(item.label) && (
+                    <div className="mb-2 ml-[10px] border-l border-[#1d3d43] pl-[10px]">
+                      {(item.label === "Website chat"
+                        ? websiteChatNav
+                        : item.label === "Fleet Management"
+                          ? fleetNav
+                          : item.label === "E-learning"
+                            ? learningNav
+                            : item.label === "Internal Audit"
+                              ? auditNav
+                              : item.label === "Fixed Assets"
+                                ? assetsNav
+                                : item.label === "Document Management"
+                                  ? documentsNav
+                                  : item.label === "Legal"
+                                    ? legalNav
+                                    : expensesNav
+                      ).map((subitem) => {
+                        const SubIcon = subitem.icon;
+                        const subActive =
+                          subitem.href === item.href
+                            ? pathname === subitem.href
+                            : pathname === subitem.href ||
+                              pathname.startsWith(`${subitem.href}/`);
+                        return (
+                          <Link
+                            key={subitem.href}
+                            href={subitem.href}
+                            onClick={onClose}
+                            aria-current={subActive ? "page" : undefined}
+                            className={`erp-sub-link mb-[2px] flex h-[31px] items-center gap-2 rounded-[4px] px-2 text-[11px] ${
+                              subActive
+                                ? "bg-[#1d3d43] text-white"
+                                : "text-white hover:bg-[#0d3035]"
+                            }`}
+                          >
+                            <SubIcon size={12} />
+                            <span className="min-w-0 flex-1 truncate whitespace-nowrap">
+                              {subitem.label}
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
               </div>
             );
           })}
